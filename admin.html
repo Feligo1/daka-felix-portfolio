@@ -273,7 +273,30 @@
     <link rel="stylesheet" href="natural-media-v7.css?v=1">
 <link rel="stylesheet" href="admin-projects-v10.css?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="design-system-v12.css?v=1">
-<link rel="stylesheet" href="portfolio-appearance.css?v=1"></head>
+<link rel="stylesheet" href="portfolio-appearance.css?v=1"><style id="admin-workspace-layout">
+body #adminPanel>.container{max-width:1800px!important;display:grid!important;grid-template-columns:248px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:0 28px;padding:24px 32px!important;align-items:start}
+#adminPanel .admin-header{grid-column:1/-1;margin:0 0 20px!important;border-radius:10px!important}
+#adminPanel .stats-grid[hidden]{display:none!important}
+#adminPanel .admin-sidebar{grid-column:1;grid-row:2/5;position:sticky!important;top:16px;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:18px!important;padding:18px 12px!important;margin:0!important;overflow:auto!important;max-height:calc(100vh - 32px);border-radius:12px!important;background:#13263b!important;color:#dbe7f2!important;scroll-snap-type:none!important}
+#adminPanel .admin-nav-group{display:flex;flex-direction:column;gap:3px}
+#adminPanel .admin-nav-group p{font-size:11px!important;letter-spacing:.09em;text-transform:uppercase;color:#a7b9cd!important;margin:0 10px 5px;font-weight:700}
+body #adminPanel .admin-sidebar .tab-btn{display:flex!important;align-items:center;gap:11px;width:100%;white-space:normal!important;text-align:left;justify-content:flex-start;padding:11px 12px!important;border-radius:7px!important;color:#dbe7f2!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+body #adminPanel .admin-sidebar .tab-btn i{width:19px;text-align:center}
+body #adminPanel .admin-sidebar .tab-btn.active{background:#315577!important;color:#fff!important}
+body #adminPanel .admin-sidebar .tab-btn:hover{background:#233e58!important}
+#adminPanel .admin-pagebar{grid-column:2;display:flex;align-items:center;gap:12px;font-size:13px;margin:0 0 18px;min-width:0}
+#adminMenuToggle{display:none}
+#adminPanel .admin-page-heading{grid-column:2;margin:0 0 22px;min-width:0}
+#adminPanel .admin-page-heading h2{font-size:clamp(26px,3vw,38px)!important;margin:0 0 6px}
+#adminPanel .admin-page-heading p{opacity:.8;margin:0;font-size:14px}
+body #adminPanel .tab-content{grid-column:2;grid-row:4;min-width:0;display:none!important}
+body #adminPanel .tab-content.active{display:block!important}
+#adminPanel .admin-quick-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:18px}
+#adminPanel .admin-quick-actions button{text-align:left;min-height:44px;transform:none}
+#adminPanel .tab-content .form-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#adminPanel .tab-content .card{border-radius:10px!important}
+@media(max-width:850px){body #adminPanel>.container{display:block!important;padding:14px!important}#adminPanel .admin-sidebar{display:none!important;position:static!important;max-height:none!important;margin-bottom:18px!important}#adminPanel .admin-sidebar.is-open{display:flex!important}#adminMenuToggle{display:inline-flex;align-items:center;gap:8px;min-height:44px}#adminPanel .admin-header{margin-bottom:14px!important}#adminPanel .admin-page-heading{margin-top:16px}}
+</style></head>
 <body>
     <div class="login-screen" id="loginScreen">
         <div class="login-box">
@@ -326,18 +349,8 @@
                 <div class="stat-card"><h3 id="statPageVisits">0</h3><p>Page visits</p></div>
             </div>
             
-            <div class="v2-toolbar"><div><h2>Portfolio Control Center</h2><p>Content publishing, media management, visitor insights and security — all in one workspace.</p></div><a href="index.html" target="_blank" rel="noopener noreferrer">Open portfolio ↗</a></div><div class="tabs">
-                <button class="tab-btn active" data-tab="overview">Overview</button><button class="tab-btn" data-tab="certificates">Certificates</button>
-                <button class="tab-btn" data-tab="documents">Documents</button>
-                <button class="tab-btn" data-tab="showcase">Project Showcase</button><button class="tab-btn" data-tab="gallery">Photo Gallery</button><button class="tab-btn" data-tab="journal">Journal</button><button class="tab-btn" data-tab="recommendations">Recommendations</button><button class="tab-btn" data-tab="settings">Site Settings</button><button class="tab-btn" data-tab="formOptions">Form Options</button><button class="tab-btn" data-tab="storage">Storage Health</button>
-                <button class="tab-btn" data-tab="profile">Profile Image</button>
-                <button class="tab-btn" data-tab="about">About Image</button>
-                <button class="tab-btn" data-tab="messages">Messages</button>
-                <button class="tab-btn" data-tab="deviceVisits">Visitors</button>
-                <button class="tab-btn" data-tab="security">Security</button>
-            </div>
-
-            <div id="showcaseTab" class="tab-content">
+            <div class="admin-pagebar"><button type="button" id="adminMenuToggle" aria-expanded="false" aria-controls="adminNavigation"><i class="fa-solid fa-bars"></i> Menu</button><span>Workspace / <strong id="adminPageName">Dashboard</strong></span></div><nav id="adminNavigation" class="tabs admin-sidebar" aria-label="Administration pages"><div class="admin-nav-group"><p>Workspace</p><button type="button" class="tab-btn active" data-tab="overview"><i class="fa-solid fa-gauge" aria-hidden="true"></i><span>Dashboard</span></button></div><div class="admin-nav-group"><p>Content</p><button type="button" class="tab-btn" data-tab="showcase"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span>Projects</span></button><button type="button" class="tab-btn" data-tab="certificates"><i class="fa-solid fa-award" aria-hidden="true"></i><span>Certificates</span></button><button type="button" class="tab-btn" data-tab="documents"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>Documents</span></button><button type="button" class="tab-btn" data-tab="gallery"><i class="fa-solid fa-images" aria-hidden="true"></i><span>Photo gallery</span></button><button type="button" class="tab-btn" data-tab="journal"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Journal</span></button><button type="button" class="tab-btn" data-tab="recommendations"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Recommendations</span></button></div><div class="admin-nav-group"><p>Appearance</p><button type="button" class="tab-btn" data-tab="settings"><i class="fa-solid fa-palette" aria-hidden="true"></i><span>Website & app</span></button><button type="button" class="tab-btn" data-tab="profile"><i class="fa-solid fa-user" aria-hidden="true"></i><span>Profile image</span></button><button type="button" class="tab-btn" data-tab="about"><i class="fa-solid fa-portrait" aria-hidden="true"></i><span>About image</span></button></div><div class="admin-nav-group"><p>Management</p><button type="button" class="tab-btn" data-tab="messages"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Messages</span></button><button type="button" class="tab-btn" data-tab="deviceVisits"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>Visitor analytics</span></button><button type="button" class="tab-btn" data-tab="formOptions"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Form options</span></button><button type="button" class="tab-btn" data-tab="storage"><i class="fa-solid fa-database" aria-hidden="true"></i><span>Storage health</span></button><button type="button" class="tab-btn" data-tab="security"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Security</span></button></div></nav><div class="admin-page-heading"><h2 id="adminPageTitle">Dashboard</h2><p id="adminPageDescription">Monitor your portfolio and jump into publishing.</p></div>
+<div id="showcaseTab" class="tab-content">
   <div class="card">
     <div class="v2-section-head">
       <div><h2>Projects · Create &amp; edit</h2><p>Publish actual work with evidence, not general skills or services. Save your project as a draft first, add screenshots or videos, then publish.</p></div>
@@ -443,7 +456,7 @@
     <div id="adminOptionList" class="v2-list" aria-live="polite"></div>
   </div>
 </div>
-<div id="storageTab" class="tab-content"><div class="card"><h2>Storage & database readiness</h2><p>Checks the existing image, certificate and private-document buckets alongside project, gallery and journal media buckets.</p><p class="v2-notice">Storage setup has been applied. Use the check below to verify access with your current admin session. If a bucket fails, the result will identify it.</p><button id="v2-storage-check" type="button">Check storage & tables</button><div id="v2-storage-status" class="v2-list" aria-live="polite"></div></div></div><div id="overviewTab" class="tab-content active"><div class="card"><h2>Content overview</h2><p>Manage your professional portfolio from one workspace. Review drafts and verify Supabase before publication.</p><div id="v2-overview-metrics" class="v2-dashboard-grid"><div class="v2-metric"><strong id="v2-count-projects">—</strong><span>Published Projects</span></div><div class="v2-metric"><strong id="v2-count-gallery">—</strong><span>Published Photos</span></div><div class="v2-metric"><strong id="v2-count-journal">—</strong><span>Published Articles</span></div><div class="v2-metric"><strong id="v2-count-recommendations">—</strong><span>Approved Recommendations</span></div></div><div class="v2-section-head"><button type="button" class="tab-btn" id="v2-overview-refresh">Refresh overview</button><p id="v2-overview-status" role="status" aria-live="polite">Metrics load after signing in.</p></div></div><div class="card"><h2>Quick publishing links</h2><p>Select a content section from the tabs above. Images in public storage must contain no private information. Use Storage Health to check readiness.</p></div></div>
+<div id="storageTab" class="tab-content"><div class="card"><h2>Storage & database readiness</h2><p>Checks the existing image, certificate and private-document buckets alongside project, gallery and journal media buckets.</p><p class="v2-notice">Storage setup has been applied. Use the check below to verify access with your current admin session. If a bucket fails, the result will identify it.</p><button id="v2-storage-check" type="button">Check storage & tables</button><div id="v2-storage-status" class="v2-list" aria-live="polite"></div></div></div><div id="overviewTab" class="tab-content active"><div class="card"><h2>Content overview</h2><p>Manage your professional portfolio from one workspace. Review drafts and verify Supabase before publication.</p><div id="v2-overview-metrics" class="v2-dashboard-grid"><div class="v2-metric"><strong id="v2-count-projects">—</strong><span>Published Projects</span></div><div class="v2-metric"><strong id="v2-count-gallery">—</strong><span>Published Photos</span></div><div class="v2-metric"><strong id="v2-count-journal">—</strong><span>Published Articles</span></div><div class="v2-metric"><strong id="v2-count-recommendations">—</strong><span>Approved Recommendations</span></div></div><div class="v2-section-head"><button type="button" class="tab-btn" id="v2-overview-refresh">Refresh overview</button><p id="v2-overview-status" role="status" aria-live="polite">Metrics load after signing in.</p></div></div><div class="card"><h2>Quick actions</h2><p>Choose a task below to open its dedicated workspace.</p><div class="admin-quick-actions"><button type="button" data-admin-go="showcase">Manage projects</button><button type="button" data-admin-go="certificates">Manage certificates</button><button type="button" data-admin-go="gallery">Add photos</button><button type="button" data-admin-go="journal">Write an article</button><button type="button" data-admin-go="settings">Customize website &amp; app</button><button type="button" data-admin-go="storage">Check storage</button></div></div></div>
 <div id="securityTab" class="tab-content">
                 <div class="card">
                     <h2>Change Admin Password</h2>
@@ -1490,5 +1503,20 @@
     </script>
     <script type="module" src="admin-v2.js?v=10"></script>
 <script type="module" src="admin-smart-forms.js?v=2"></script>
-<script type="module" src="portfolio-appearance.js?v=2"></script><script type="module" src="photo-studio.js?v=1"></script></body>
+<script type="module" src="portfolio-appearance.js?v=2"></script><script type="module" src="photo-studio.js?v=1"></script><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const nav=document.getElementById('adminNavigation'),toggle=document.getElementById('adminMenuToggle');
+ const buttons=[...nav.querySelectorAll('[data-tab]')];
+ const descriptions={overview:'Monitor your portfolio and jump into publishing.',showcase:'Create, edit and publish project case studies and media.',certificates:'Manage qualifications and certificate files.',documents:'Manage professional documents and downloads.',gallery:'Organize and publish your photographs.',journal:'Write and publish technical articles.',recommendations:'Review and manage professional recommendations.',settings:'Customize the website and app appearance.',profile:'Manage your main portrait.',about:'Manage your biography photograph.',messages:'Review incoming portfolio messages.',deviceVisits:'Review recorded visits and devices.',formOptions:'Configure available form choices.',storage:'Inspect media storage readiness.',security:'Manage your administrator password.'};
+ let routing=false;
+ function closeMenu(){nav.classList.remove('is-open');toggle.setAttribute('aria-expanded','false')}
+ function sync(b){const id=b.dataset.tab,name=b.querySelector('span').textContent;document.getElementById('adminPageName').textContent=name;document.getElementById('adminPageTitle').textContent=name;document.getElementById('adminPageDescription').textContent=descriptions[id]||'';buttons.forEach(x=>{if(x===b)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(!routing){const u=new URL(location.href);u.searchParams.set('page',id);if(u.href!==location.href)history.pushState({},'',u)}closeMenu();window.scrollTo(0,0)}
+ buttons.forEach(b=>b.addEventListener('click',()=>sync(b)));
+ function route(){const id=new URLSearchParams(location.search).get('page')||'overview';const b=buttons.find(x=>x.dataset.tab===id)||buttons[0];routing=true;b.click();routing=false}
+ toggle.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open))});
+ document.querySelectorAll('[data-admin-go]').forEach(b=>b.addEventListener('click',()=>buttons.find(x=>x.dataset.tab===b.dataset.adminGo)?.click()));
+ window.addEventListener('popstate',route);
+ const panel=document.getElementById('adminPanel');let visible=false;function onVisibility(){const now=panel.style.display==='block';if(now&&!visible)route();visible=now}new MutationObserver(onVisibility).observe(panel,{attributes:true,attributeFilter:['style']});onVisibility();
+});
+</script></body>
 </html>
