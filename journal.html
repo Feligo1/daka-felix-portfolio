@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="natural-media-v7.css?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="design-system-v12.css?v=1">
     <link rel="stylesheet" href="public-finish-v15.css?v=1">
-</head><body><a class="skip-link" href="#main">Skip to content</a><header id="mainHeader" class="site-header">
+<link rel="stylesheet" href="portfolio-appearance.css?v=1"></head><body><a class="skip-link" href="#main">Skip to content</a><header id="mainHeader" class="site-header">
     <div class="container header-container">
       <a class="logo" href="index.html" aria-label="Felix Daka — Home"><span class="brand-mark" aria-hidden="true">▣</span><span class="brand-name">Felix Daka <span class="brand-alias">(Tech Guy)</span></span></a>
       <nav class="primary-nav" aria-label="Main navigation">
@@ -49,4 +49,4 @@
      <span>© 2026 Felix Daka. All rights reserved.</span>
      <small>Anonymous analytics are used to understand site visits; no names are collected in visit records.</small>
    </div>
- </footer><script type="module">import{loadPublished,appendTextCard,showError}from './portfolio-v2.js';const root=document.querySelector('#posts'),search=document.querySelector('#search');let posts=[];try{posts=await loadPublished('portfolio_journal','published_at');render()}catch(e){console.error(e);showError(root,'Articles could not load.')}function render(){root.replaceChildren();const matches=posts.filter(p=>(p.title+' '+(p.summary||'')).toLowerCase().includes(search.value.toLowerCase()));if(!matches.length)showError(root,'No published articles yet.');else matches.forEach(p=>appendTextCard(root,p,'article.html?slug='+encodeURIComponent(p.slug)))}search.addEventListener('input',render)</script></body></html>
+ </footer><script type="module">import{loadPublished,appendTextCard,showError}from './portfolio-v2.js';const root=document.querySelector('#posts'),search=document.querySelector('#search');let posts=[];try{posts=await loadPublished('portfolio_journal','published_at');render()}catch(e){console.error(e);showError(root,'Articles could not load.')}function render(){root.replaceChildren();const matches=posts.filter(p=>(p.title+' '+(p.summary||'')).toLowerCase().includes(search.value.toLowerCase()));if(!matches.length)showError(root,'No published articles yet.');else matches.forEach(p=>appendTextCard(root,p,'article.html?slug='+encodeURIComponent(p.slug)))}search.addEventListener('input',render)</script><script type="module" src="portfolio-appearance.js?v=1"></script></body></html>
