@@ -1292,7 +1292,7 @@
         const image = document.getElementById('aboutPageImage')
         supabase.from('site_settings')
             .select('setting_value')
-            .eq('setting_key', 'profile_image_url')
+            .eq('setting_key', 'about_image_url')
             .maybeSingle()
             .then(({ data, error }) => {
                 if (!error && data?.setting_value) image.src = data.setting_value
