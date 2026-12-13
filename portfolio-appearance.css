@@ -57,3 +57,15 @@ html body main :is(.filter-btn,.gallery-filter):not(.active,[aria-pressed="true"
   background-color: var(--portfolio-surface) !important;
   color: var(--pt-ink, #f5f5f1) !important;
 }
+
+
+/* About interactions and decorative details use the same public accent. */
+html body #main-content :is(.about-intro-label,.timeline-year,.about-text strong,.gallery-recommendations),
+html body #career-gallery :is(.eyebrow,.fb-post-category,.fb-gallery-post-name a:hover),
+html body #main-content .professional-references summary::before {
+  color: var(--portfolio-accent) !important;
+}
+html body #career-gallery :focus-visible,
+html body #main-content .professional-references summary:focus-visible {
+  outline-color: var(--portfolio-accent) !important;
+}
