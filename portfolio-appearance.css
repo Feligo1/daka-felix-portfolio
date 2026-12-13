@@ -69,3 +69,26 @@ html body #career-gallery :focus-visible,
 html body #main-content .professional-references summary:focus-visible {
   outline-color: var(--portfolio-accent) !important;
 }
+
+
+/* Public pages share the theme canvas and raised panel colors. */
+html[data-portfolio-theme] body #main-content :is(.career-gallery,.featured-work,.journal-feature,.newsroom-section,.about-content),
+html[data-portfolio-theme] body main :is(.page-header,.project-case-study-body,.project-media-group) {
+  background: var(--pt-bg) !important;
+}
+html[data-portfolio-theme] body #career-gallery :is(.fb-feed-post,.fb-post-media,.gallery-card),
+html[data-portfolio-theme] body main :is(.projects-news-list .project-story,.newsroom-feed .story-item,.certificate-row,.expertise-row,.contact-form-container,.screenshot-stage) {
+  background: var(--pt-surface) !important;
+  border-color: color-mix(in srgb, var(--pt-muted) 30%, transparent) !important;
+  color: var(--pt-ink) !important;
+}
+html[data-portfolio-theme] body #careerGalleryFilters button {
+  background: var(--pt-surface) !important;
+  color: var(--pt-ink) !important;
+  border-color: color-mix(in srgb, var(--pt-muted) 30%, transparent) !important;
+}
+html[data-portfolio-theme] body #careerGalleryFilters button[aria-pressed="true"] {
+  background: var(--pt-accent) !important;
+  color: var(--pt-bg) !important;
+  border-color: var(--pt-accent) !important;
+}
