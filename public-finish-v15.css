@@ -276,3 +276,48 @@ body :is(.btn, .button, .filter-btn, .site-header a):focus-visible {
   outline: 2px solid var(--finish-gold);
   outline-offset: 3px;
 }
+
+/* Readable copy and navigation across screen sizes */
+body main :is(h1, h2, h3, h4, p, li, figcaption),
+body .site-footer :is(p, a) {
+  overflow-wrap: anywhere;
+}
+body main :is(h1, h2) { text-wrap: balance; }
+body main :is(input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  font-size: 1rem;
+}
+body #mainHeader .logo { gap: 10px; }
+body #mainHeader .brand-name {
+  min-width: 0;
+  color: var(--pt-ink, var(--finish-text)) !important;
+  font-size: 1rem !important;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+body #mainHeader .brand-alias {
+  display: block !important;
+  font-size: .75rem !important;
+  font-weight: 500;
+  color: var(--pt-muted, var(--finish-muted)) !important;
+}
+body .projects-news-list .project-story-text p {
+  color: var(--pt-muted, var(--finish-muted)) !important;
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+body .screenshot-gallery :is(.screenshot-caption, .screenshot-choices button) {
+  color: var(--pt-ink, var(--finish-text)) !important;
+}
+body .screenshot-gallery .screenshot-choices button {
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+body .project-case-study .prose p + p { margin-top: 1em; }
+@media (max-width: 480px) {
+  body h1 { font-size: clamp(1.95rem, 8vw, 2.65rem) !important; }
+  body main :is(.actions, .hero-buttons) { gap: 10px !important; }
+  body .project-case-study .hero { overflow-wrap: anywhere; }
+}
