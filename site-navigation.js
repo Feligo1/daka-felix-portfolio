@@ -50,29 +50,52 @@
  style.textContent=`
  .site-header .logo .managed-brand-icon,.site-header .logo .brand-mark:not(.official-brand-mark){display:none!important}
  .site-header .logo .official-brand-mark,.site-footer-summary .official-footer-brand{
-   display:inline-block!important;width:clamp(76px,10vw,108px);height:auto;aspect-ratio:140/43;
+   display:inline-block!important;width:clamp(76px,10vw,108px);height:auto;aspect-ratio:140/29;
    flex-shrink:0;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;
    background:var(--pt-ink,var(--finish-text,#f5f5f1))!important;
    mask:url("__FELIGO_SIGNATURE__") center/contain no-repeat;
  }
- .site-footer-summary .official-footer-brand{width:108px;margin-bottom:10px!important}
+ .site-footer-summary .official-footer-brand{width:108px;max-width:100%}
+ .site-footer-summary .portfolio-footer-identity{
+   display:flex;align-items:center;gap:clamp(12px,3vw,24px);min-width:0
+ }
+ .portfolio-footer-identity > a{flex:0 1 108px;min-width:70px;line-height:0}
+ .portfolio-footer-name{min-width:0;overflow-wrap:anywhere}
+ .portfolio-footer-name p{margin:4px 0 0!important}
+ @media(max-width:370px){
+   .portfolio-footer-identity > a{flex-basis:76px}
+ }
  [data-feligo-brand]{display:none!important}
  .official-product-credit{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;color:inherit;margin-top:12px}
  .official-product-credit img{width:22px;height:22px;object-fit:contain}
  `;
- style.textContent=style.textContent.replace("__FELIGO_SIGNATURE__",new URL("feligo-brand/portfolio-signature.svg",document.baseURI).href);
+ style.textContent=style.textContent.replace("__FELIGO_SIGNATURE__",new URL("feligo-brand/portfolio-signature.svg?v=2",document.baseURI).href);
  document.head.append(style);
  const logo=document.querySelector('.site-header .logo');
  if(logo&&!logo.querySelector('.official-brand-mark')){
  const mark=document.createElement('span');mark.className='official-brand-mark';mark.setAttribute('aria-hidden','true');
  logo.prepend(mark);
  }
+ const name=logo?.querySelector('.brand-name');
+ if(name)name.textContent='Portfolio';
+ if(logo)logo.setAttribute('aria-label','FELIGO Portfolio home');
+
  const footer=document.querySelector('.site-footer-summary');
- if(footer&&!footer.querySelector('.official-footer-brand')){
- const mark=document.createElement('span');mark.className='official-footer-brand';mark.setAttribute('role','img');mark.setAttribute('aria-label','FELIGO');footer.prepend(mark);
- }
- if(/(?:^|\/)projects?(?:\.html)?$/.test(location.pathname)&&footer){
- const credit=document.createElement('span');credit.className='official-product-credit';credit.textContent='Developed by Feligo';footer.append(credit);
+ const footerName=footer?.querySelector('strong');
+ if(footer&&footerName&&!footer.querySelector('.portfolio-footer-identity')){
+   const identity=document.createElement('div');
+   identity.className='portfolio-footer-identity';
+   const copy=document.createElement('div');
+   copy.className='portfolio-footer-name';
+   const mark=document.createElement('span');
+   mark.className='official-footer-brand';
+   mark.setAttribute('role','img');
+   mark.setAttribute('aria-label','FELIGO');
+   const description=footer.querySelector('p');
+   footer.prepend(identity);
+   copy.append(footerName);
+   if(description)copy.append(description);
+   identity.append(mark,copy);
  }
  const update=()=>{document.querySelectorAll('link[data-managed-favicon]').forEach(l=>l.remove());};
  new MutationObserver(update).observe(document.head,{childList:true});update();
