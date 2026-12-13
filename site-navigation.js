@@ -76,7 +76,7 @@
 
 /* Brand links point to the developer portfolio. */
 (() => {
- const destination='https://feligo1.github.io/daka-felix-portfolio/';
+ const destination='https://dakafelix.pages.dev/';
  for(const node of document.querySelectorAll('.official-footer-brand,.official-product-credit')){
  if(node.closest('a'))continue;
  const link=document.createElement('a');link.href=destination;link.title='Visit Felix Daka’s portfolio';link.style.cssText='display:inline-block;color:inherit;text-decoration:none;max-width:100%';

@@ -32,18 +32,69 @@ function renderCaseStudy(raw) {
  }
  if(!sections.length)container.append(el('p','The detailed case study will be added soon.'));
 }
+function renderScreenshotGallery(entries) {
+ const section=el('section','','screenshot-gallery');
+ const heading=el('h3','Product interface');
+ const stage=el('button','','screenshot-stage');
+ stage.type='button';
+ const image=el('img');
+ image.decoding='async';
+ const caption=el('p','','screenshot-caption');
+ caption.setAttribute('aria-live','polite');
+ const choices=el('div','','screenshot-choices');
+ let selected=0;
+ const thumbnails=entries.map((item,index)=>{
+  const choice=el('button',item.caption||item.alt_text||'Screenshot '+(index+1));
+  choice.type='button';
+  const preview=el('img');
+  preview.src=item.media_url;
+  preview.alt='';
+  preview.loading='lazy';
+  choice.prepend(preview);
+  choice.addEventListener('click',()=>select(index));
+  choices.append(choice);
+  return choice;
+ });
+
+ function select(index) {
+  selected=index;
+  const item=entries[index];
+  image.src=item.media_url;
+  image.alt=item.alt_text||item.caption||'Project screenshot';
+  caption.textContent=item.caption||image.alt;
+  stage.setAttribute('aria-label','Enlarge '+caption.textContent);
+  thumbnails.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+ }
+
+ stage.append(image);
+ stage.addEventListener('click',()=>{
+  const full=el('img');
+  full.src=entries[selected].media_url;
+  full.alt=image.alt;
+  holder.replaceChildren(full,el('p',caption.textContent));
+  dialog.showModal();
+ });
+ section.append(heading,stage,caption);
+ if(entries.length>1)section.append(choices);
+ select(0);
+ return section;
+}
+
 function renderMedia(media){
  root.replaceChildren();
  if(!media.length){root.append(el('p','Screenshots and video demonstrations will be published as they become available.','story-empty'));return}
  const isDiagram=item=>/\/(?:10_system_architecture|11_use_case_diagram|12_database_erd|13_data_flow_diagram|14_incremental_development)\.png(?:\?|$)/i.test(item.media_url||'');
+ const screenshots=media.filter(item=>item.media_type==='image'&&!isDiagram(item));
+ if(screenshots.length)root.append(renderScreenshotGallery(screenshots));
  const sets=[
-   {title:'Product interface',desc:'Screenshots showing the application, features and user journeys.',entries:media.filter(item=>!isDiagram(item))},
+   {title:'Product videos',entries:media.filter(item=>item.media_type!=='image')},
    {title:'Architecture & design',desc:'Technical diagrams from the capstone report.',entries:media.filter(isDiagram)}
  ].filter(group=>group.entries.length);
  for(const group of sets){
   const section=el('section','','project-media-group');
   const heading=el('div','','project-media-group-header');
-  heading.append(el('h3',group.title),el('p',group.desc));
+  heading.append(el('h3',group.title));
+  if(group.desc)heading.append(el('p',group.desc));
   section.append(heading);
   const grid=el('div','','project-media-grid');
   group.entries.forEach((item,i)=>{

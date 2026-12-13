@@ -136,3 +136,143 @@ body .project-case-study .actions{margin-top:24px!important}
  body .site-footer{margin-top:32px!important}
 }
 @media(prefers-reduced-motion:reduce){body *,body *::before,body *::after{scroll-behavior:auto!important;animation-duration:.01ms!important}}
+
+/* Projects and case studies */
+body .projects-news-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: clamp(16px, 3vw, 32px) !important;
+}
+body .projects-news-list .project-story {
+  grid-column: auto !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--finish-muted) 28%, transparent) !important;
+  border-radius: 16px !important;
+}
+body .projects-news-list .project-story a {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch !important;
+  gap: 0 !important;
+  height: 100%;
+}
+body .projects-news-list .project-story .project-image-wrap {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  background: #152132;
+}
+body .projects-news-list .project-story .project-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0 !important;
+}
+body .projects-news-list .project-story-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(18px, 3vw, 30px);
+}
+body .projects-news-list .project-story h3 {
+  font-size: clamp(1.18rem, 2.3vw, 1.75rem) !important;
+  line-height: 1.25 !important;
+}
+body .projects-news-list .read-more { margin-top: auto; }
+body .screenshot-gallery {
+  min-width: 0;
+  grid-column: 1 / -1;
+  margin-bottom: clamp(30px, 5vw, 56px);
+}
+body .screenshot-gallery h3 { margin-bottom: 14px; }
+body .screenshot-gallery .screenshot-stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 68vh;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #455570;
+  border-radius: 14px;
+  background: #111b2a;
+  cursor: zoom-in;
+}
+body .screenshot-gallery .screenshot-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+body .screenshot-gallery .screenshot-caption {
+  margin: 12px 0 16px;
+  color: var(--finish-muted);
+}
+body .screenshot-gallery .screenshot-choices {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px;
+  scroll-snap-type: x proximity;
+}
+body .screenshot-gallery .screenshot-choices button {
+  flex: 0 0 clamp(120px, 25vw, 174px);
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #66758a;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--finish-text);
+  font: inherit;
+  font-size: .82rem;
+  text-align: start;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+body .screenshot-gallery .screenshot-choices img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #111b2a;
+  border-radius: 5px;
+}
+body .screenshot-gallery .screenshot-choices button[aria-pressed="true"] {
+  border-color: var(--finish-gold);
+  box-shadow: 0 0 0 1px var(--finish-gold);
+}
+body :is(.screenshot-gallery button, .project-story a, .site-header a):focus-visible {
+  outline: 2px solid var(--finish-gold);
+  outline-offset: 3px;
+}
+body #viewer img {
+  max-height: 76vh;
+  max-width: 100%;
+  object-fit: contain;
+}
+@media (max-width: 680px) {
+  body .projects-news-list { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* Shared public layout */
+body .site-header {
+  backdrop-filter: blur(16px);
+  background: color-mix(in srgb, var(--finish-bg) 94%, transparent) !important;
+}
+body .site-header .primary-nav a[aria-current="page"] {
+  color: var(--finish-gold) !important;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+body :is(.featured-work, .journal-feature, .cta-section) {
+  border-top: 1px solid color-mix(in srgb, var(--finish-muted) 22%, transparent) !important;
+}
+body :is(.btn, .button, .filter-btn, .site-header a):focus-visible {
+  outline: 2px solid var(--finish-gold);
+  outline-offset: 3px;
+}
