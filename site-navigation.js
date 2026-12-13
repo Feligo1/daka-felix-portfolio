@@ -50,26 +50,26 @@
  style.textContent=`
  .site-header .logo .managed-brand-icon,.site-header .logo .brand-mark:not(.official-brand-mark){display:none!important}
  .site-header .logo .official-brand-mark,.site-footer-summary .official-footer-brand{
-   display:inline-grid!important;place-items:center;width:34px;height:34px;flex:0 0 34px;
-   border:1px solid #dfccaa!important;border-radius:5px;background:#f2e7d1!important;
-   color:#18352d!important;padding:0!important;margin:0!important;
-   font:700 16px/1 Georgia,serif!important;letter-spacing:-.07em!important;
-   box-shadow:none!important;text-decoration:none
+   display:inline-block!important;width:clamp(76px,10vw,108px);height:auto;aspect-ratio:140/43;
+   flex-shrink:0;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;
+   background:var(--pt-ink,var(--finish-text,#f5f5f1))!important;
+   mask:url("__FELIGO_SIGNATURE__") center/contain no-repeat;
  }
- .site-footer-summary .official-footer-brand{margin-bottom:10px!important}
+ .site-footer-summary .official-footer-brand{width:108px;margin-bottom:10px!important}
  [data-feligo-brand]{display:none!important}
  .official-product-credit{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;color:inherit;margin-top:12px}
  .official-product-credit img{width:22px;height:22px;object-fit:contain}
  `;
+ style.textContent=style.textContent.replace("__FELIGO_SIGNATURE__",new URL("feligo-brand/portfolio-signature.svg",document.baseURI).href);
  document.head.append(style);
  const logo=document.querySelector('.site-header .logo');
  if(logo&&!logo.querySelector('.official-brand-mark')){
  const mark=document.createElement('span');mark.className='official-brand-mark';mark.setAttribute('aria-hidden','true');
- mark.textContent='FD';logo.prepend(mark);
+ logo.prepend(mark);
  }
  const footer=document.querySelector('.site-footer-summary');
  if(footer&&!footer.querySelector('.official-footer-brand')){
- const mark=document.createElement('span');mark.className='official-footer-brand';mark.textContent='FD';footer.prepend(mark);
+ const mark=document.createElement('span');mark.className='official-footer-brand';mark.setAttribute('role','img');mark.setAttribute('aria-label','FELIGO');footer.prepend(mark);
  }
  if(/(?:^|\/)projects?(?:\.html)?$/.test(location.pathname)&&footer){
  const credit=document.createElement('span');credit.className='official-product-credit';credit.textContent='Developed by Feligo';footer.append(credit);
