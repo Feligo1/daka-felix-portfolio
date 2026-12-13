@@ -33,9 +33,10 @@ html body .site-footer .site-footer-links a:hover {
   color: var(--portfolio-accent) !important;
 }
 html body main :is(.filter-btn,.gallery-filter):is(.active,[aria-pressed="true"]),
+html body main #filterGroup .filter-btn.active,
 html body main #career-gallery .gallery-filter.active {
   background-color: var(--portfolio-accent) !important;
-  border-color: var(--portfolio-accent) !important;
+  border: 1px solid var(--portfolio-accent) !important;
   color: var(--portfolio-accent-ink) !important;
 }
 html body main :is(.btn,.button):not(.btn-secondary,.btn-outline,.secondary) {
