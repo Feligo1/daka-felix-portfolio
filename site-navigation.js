@@ -55,6 +55,7 @@
    background:var(--pt-ink,var(--finish-text,#f5f5f1))!important;
    mask:url("__FELIGO_SIGNATURE__") center/contain no-repeat;
  }
+ .site-header .logo .brand-name[hidden]{display:none!important}
  .site-footer-summary .official-footer-brand{width:108px;max-width:100%}
  .site-footer-summary .portfolio-footer-identity{
    display:flex;align-items:center;gap:clamp(12px,3vw,24px);min-width:0
@@ -77,7 +78,7 @@
  logo.prepend(mark);
  }
  const name=logo?.querySelector('.brand-name');
- if(name)name.textContent='Portfolio';
+ if(name)name.hidden=true;
  if(logo)logo.setAttribute('aria-label','FELIGO Portfolio home');
 
  const footer=document.querySelector('.site-footer-summary');
