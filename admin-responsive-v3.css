@@ -5,7 +5,7 @@
  --admin-teal:#65dec4;--admin-focus:#f5d58c
 }
 html,body{max-width:100%;overflow-x:clip}
-body{background:radial-gradient(ellipse at top right,rgba(40,159,136,.18),transparent 42%),#0d1a2b;color:#f3f8fc;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+body{background:var(--pt-bg, #242424);color:#f3f8fc;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
 body .container{width:min(100% - 40px,1280px);max-width:1280px;padding-inline:0;margin:auto}
 i[class*="fa-"]{display:inline-block!important}
 .admin-panel{min-width:0}
@@ -15,7 +15,7 @@ i[class*="fa-"]{display:inline-block!important}
 .admin-header-actions a,.admin-header-actions button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:9px;text-decoration:none}
 .logout-btn{background:#3a2530;border:1px solid #865569;color:#ffe4e8}
 .home-btn{background:#25473f;border:1px solid #4b9a87;color:#defff5}
-.v2-toolbar{border-radius:16px;background:linear-gradient(120deg,#143e43,#1c3347);padding:25px;margin:22px 0}
+.v2-toolbar{border-radius:16px;background:var(--pt-surface, #2e2e2e);padding:25px;margin:22px 0}
 .v2-toolbar h2{font-size:clamp(1.45rem,3.5vw,2rem);line-height:1.15;margin-bottom:8px}
 .v2-toolbar a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:20px 0}

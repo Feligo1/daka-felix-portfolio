@@ -191,3 +191,37 @@ html body #experience .timeline-desc li + li {
     grid-row: auto;
   }
 }
+
+html body #mainHeader #menuBtn .menu-glyph {
+  position: relative;
+  display: inline-block !important;
+  width: 15px;
+  height: 12px;
+}
+html body #mainHeader #menuBtn .menu-glyph::before,
+html body #mainHeader #menuBtn .menu-glyph::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  background: currentColor;
+}
+html body #mainHeader #menuBtn .menu-glyph::before {
+  top: 1px;
+  box-shadow: 0 4px currentColor;
+}
+html body #mainHeader #menuBtn .menu-glyph::after {
+  top: 9px;
+}
+html body #mainHeader #menuBtn[aria-expanded="true"] .menu-glyph::before {
+  top: 5px;
+  box-shadow: none;
+  transform: rotate(45deg);
+}
+html body #mainHeader #menuBtn[aria-expanded="true"] .menu-glyph::after {
+  top: 5px;
+  transform: rotate(-45deg);
+}
+html body #experience .timeline-item {
+  margin: 0 !important;
+}

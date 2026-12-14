@@ -106,7 +106,7 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            background: transparent;
             transition: left 0.5s ease;
         }
         
@@ -132,7 +132,7 @@
         }
         
         .skeleton {
-            background: linear-gradient(90deg, var(--dark-blue-lighter) 25%, var(--dark-blue-light) 50%, var(--dark-blue-lighter) 75%);
+            background: var(--pt-surface, #2e2e2e);
             background-size: 200% 100%;
             animation: shimmer 1.5s infinite;
             border-radius: 8px;
@@ -247,7 +247,7 @@
         .hero {
             padding-top: 100px;
             padding-bottom: 60px;
-            background: linear-gradient(135deg, rgba(10,25,49,0.98) 0%, rgba(26,44,71,0.98) 100%);
+            background: var(--pt-surface, #2e2e2e);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -262,7 +262,7 @@
             left: 0;
             width: 100%;
             height: 4px;
-            background: linear-gradient(to right, var(--secondary), var(--accent), var(--primary));
+            background: var(--pt-accent, #c4cfff);
         }
         
         .hero-content {
@@ -382,7 +382,7 @@
             top: -12px;
             left: 50%;
             transform: translateX(-50%);
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            background: var(--pt-accent, #c4cfff);
             padding: 6px 16px;
             border-radius: 50px;
             font-weight: 600;
@@ -544,19 +544,19 @@
         }
     </style>
     <link rel="stylesheet" href="responsive.css">
-    <link rel="stylesheet" href="portfolio-refresh.css?v=3">
-    <link rel="stylesheet" href="site-responsive-v3.css?v=1">
-    <script src="site-navigation.js" defer></script>
+    <link rel="stylesheet" href="portfolio-refresh.css?v=solid-charcoal-2">
+    <link rel="stylesheet" href="site-responsive-v3.css?v=solid-charcoal-2">
+    <script src="site-navigation.js?v=solid-charcoal-2" defer></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="brand-unified.css?v=1">
+    <link rel="stylesheet" href="brand-unified.css?v=solid-charcoal-2">
     <link rel="stylesheet" href="site-polish-v4.css?v=1">
 <link rel="stylesheet" href="editorial-v5.css?v=1">
-<link rel="stylesheet" href="newsroom-theme-v6.css?v=1">
+<link rel="stylesheet" href="newsroom-theme-v6.css?v=solid-charcoal-2">
     <link rel="stylesheet" href="natural-media-v7.css?v=1">
     <link rel="stylesheet" href="home-profile-circle-v9.css?v=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="design-system-v12.css?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="design-system-v12.css?v=solid-charcoal-2">
     <link rel="stylesheet" href="public-finish-v15.css?v=1">
-<link rel="stylesheet" href="portfolio-appearance.css?v=charcoal-1"><link rel="icon" href="feligo-brand/favicon.ico">
+<link rel="stylesheet" href="portfolio-appearance.css?v=solid-charcoal-2"><link rel="icon" href="feligo-brand/favicon.ico">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -573,7 +573,7 @@
                 <a href="contact.html">Contact</a>
       </nav>
       <div class="menu-container">
-        <button class="menu-btn" id="menuBtn" type="button" aria-controls="menuContent" aria-expanded="false" aria-label="Open navigation menu"><span class="menu-label">Menu</span><span class="menu-glyph" aria-hidden="true">☰</span></button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-controls="menuContent" aria-expanded="false" aria-label="Open navigation menu"><span class="menu-label">Menu</span><span class="menu-glyph" aria-hidden="true"></span></button>
         <div class="menu-content" id="menuContent" aria-label="Mobile navigation">
                 <a href="index.html" class="active" aria-current="page">Home</a>
                 <a href="about.html">About</a>
@@ -865,6 +865,6 @@
         trackDeviceVisit()
     </script>
     <script type="module" src="home-content.js"></script>
-<script type="module" src="portfolio-appearance.js?v=charcoal-1"></script><div data-feligo-brand style="display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;font:13px Segoe UI,Arial,sans-serif;flex-wrap:wrap"><span>Felix</span><img src="feligo-brand/logo.png" alt="Felix" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"><img src="feligo-brand/tech-guy.png" alt="Tech Guy" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"></div>
+<script type="module" src="portfolio-appearance.js?v=solid-charcoal-2"></script><div data-feligo-brand style="display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;font:13px Segoe UI,Arial,sans-serif;flex-wrap:wrap"><span>Felix</span><img src="feligo-brand/logo.png" alt="Felix" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"><img src="feligo-brand/tech-guy.png" alt="Tech Guy" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"></div>
 </body>
 </html>

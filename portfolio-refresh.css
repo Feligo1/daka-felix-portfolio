@@ -12,8 +12,7 @@
 
 body {
     background-color: #101b2c;
-    background-image: radial-gradient(ellipse at 78% 4%, rgba(11,128,98,.19), transparent 38%),
-                      linear-gradient(180deg, rgba(255,255,255,.018), transparent 28%);
+    background-image: none;
 }
 
 #mainHeader {
@@ -55,8 +54,7 @@ body {
 }
 
 .hero {
-    background: radial-gradient(ellipse at 78% 35%, rgba(11,128,98,.24), transparent 34%),
-                linear-gradient(125deg, #101b2c 12%, #19283a 72%, #203c3c 100%);
+    background: var(--pt-bg, #242424);
 }
 
 .hero h1, .page-header h1, .section-title h2, .home-directory h2,

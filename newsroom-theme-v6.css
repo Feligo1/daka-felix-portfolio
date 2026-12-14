@@ -28,7 +28,7 @@ body .page-header{background:transparent!important;border-color:#394859}
 #mainHeader .menu-glyph{color:#f3c34f}
 #mainHeader .menu-content{background:#17283a!important;border-color:#bb9846!important}
 #mainHeader .menu-content a.active{color:#f3c34f!important;background:#28303a!important}
-body .hero{background:radial-gradient(ellipse at 85% 65%,rgba(2,129,113,.23),transparent 49%),linear-gradient(120deg,#101b2c,#18293b)!important}
+body .hero{background:var(--pt-bg, #242424) !important}
 body .hero .nickname,body .feature-kicker,body .eyebrow,body .career-gallery .eyebrow{color:#f3c34f!important}
 body .hero .nickname{border-color:#554b39!important;background:#343324!important}
 body .hero .career-headline{color:#f6f4ed}
@@ -105,7 +105,7 @@ body .projects-news-list .project-story a{text-decoration:none;display:grid;grid
 body .projects-news-list .project-story:first-child a{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:26px;align-items:center}
 body .projects-news-list .project-image{width:100%;aspect-ratio:16/10;display:block;object-fit:cover;border-radius:8px}
 body .projects-news-list .project-story:first-child .project-image{aspect-ratio:16/9}
-body .projects-news-list .project-image-placeholder{width:100%;aspect-ratio:16/10;background:linear-gradient(135deg,#1f3c46,#14283d);border:1px solid #365365;border-radius:8px;display:grid;place-items:center;color:#f3c34f;font-size:.72rem;text-align:center;letter-spacing:.1em;font-weight:700;text-transform:uppercase}
+body .projects-news-list .project-image-placeholder{width:100%;aspect-ratio:16/10;background:var(--pt-surface, #2e2e2e);border:1px solid #365365;border-radius:8px;display:grid;place-items:center;color:#f3c34f;font-size:.72rem;text-align:center;letter-spacing:.1em;font-weight:700;text-transform:uppercase}
 body .projects-news-list .project-overline{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#f3c34f;font-weight:750}
 body .projects-news-list h3{font-size:clamp(1.12rem,2vw,1.6rem);margin:6px 0 8px;line-height:1.25}
 body .projects-news-list .project-story:first-child h3{font-size:clamp(1.7rem,3vw,2.45rem)}

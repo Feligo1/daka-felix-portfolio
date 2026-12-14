@@ -32,8 +32,8 @@ img{height:auto}
 #mainHeader .menu-content a{display:flex;align-items:center;gap:12px;border-bottom:0;border-radius:8px;padding:11px 14px;color:#e7f0f8;font-weight:550}
 #mainHeader .menu-content a i{display:inline-block!important;width:20px;color:#82e2ce}
 #mainHeader .menu-content a:hover,#mainHeader .menu-content a.active{background:rgba(88,211,185,.16);color:#b0ffe9;padding-left:14px}
-.hero{padding:125px 0 80px;min-height:min(760px,100svh);background:radial-gradient(ellipse at 78% 35%,rgba(26,164,143,.18),transparent 42%),linear-gradient(125deg,#0d1a2b,#162d42 80%)}
-.hero:before{height:3px;background:linear-gradient(90deg,#42c6ad,#89e4d0)}
+.hero{padding:125px 0 80px;min-height:min(760px,100svh);background:var(--pt-bg, #242424)}
+.hero:before{height:3px;background:var(--pt-accent, #c4cfff)}
 .hero .hero-content{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(250px,.78fr);align-items:center;gap:clamp(28px,5vw,80px)}
 .hero .hero-text{text-align:left;min-width:0;animation:none}
 .hero h1{font-size:clamp(3rem,6vw,5.6rem);line-height:1.04;letter-spacing:-.055em;max-width:720px;margin:12px 0 22px}
@@ -53,7 +53,7 @@ img{height:auto}
 .btn-red:hover{background:#244d53;color:white}
 section{padding-block:clamp(48px,6vw,82px)}
 section h2{font-size:clamp(1.8rem,3vw,2.55rem);letter-spacing:-.038em}
-.page-header{padding-top:145px!important;padding-bottom:68px!important;background:linear-gradient(125deg,#102238,#193449)}
+.page-header{padding-top:145px!important;padding-bottom:68px!important;background:var(--pt-surface, #2e2e2e)}
 .page-header h1{font-size:clamp(2.3rem,5vw,4.1rem);letter-spacing:-.04em}
 .page-header p{color:#c5d7e4;max-width:740px}
 .about-grid,.contact-grid,.form-grid,.certificates-grid,.expertise-grid,.services-grid,.stats-grid{min-width:0}

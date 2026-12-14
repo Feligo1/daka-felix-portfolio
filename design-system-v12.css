@@ -80,7 +80,7 @@ body :where(.btn:not(.btn-secondary):not(.btn-outline)):hover{background:#0c755f
 #mainHeader .menu-btn{font-family:var(--ui-body)!important;font-weight:700!important;border-radius:9px!important;box-shadow:none!important}
 #mainHeader .menu-content{box-shadow:0 26px 60px rgba(0,0,0,.25)!important}
 /* Home hero — measured density rather than oversized marketing blocks */
-#home.hero{padding:clamp(54px,8.5vw,116px) 0 clamp(52px,7vw,88px)!important;background:radial-gradient(ellipse 40% 55% at 85% 60%,rgba(22,117,105,.18),transparent),#0e1a2b!important}
+#home.hero{padding:clamp(54px,8.5vw,116px) 0 clamp(52px,7vw,88px)!important;background:var(--pt-bg, #242424) !important}
 #home .hero-content{display:grid!important;grid-template-columns:minmax(0,1.18fr) minmax(240px,.82fr);align-items:center;gap:clamp(30px,6vw,88px)!important}
 #home .hero-text{min-width:0}
 #home .nickname{display:inline-block;background:transparent!important;border:0!important;color:var(--ui-gold)!important;padding:0!important;margin:0 0 20px!important}
