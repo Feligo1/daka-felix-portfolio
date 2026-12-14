@@ -192,7 +192,7 @@ body .screenshot-gallery .screenshot-stage {
   place-items: center;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 68vh;
+  max-height: 68svh;
   padding: 0;
   overflow: hidden;
   border: 1px solid #455570;
@@ -214,12 +214,13 @@ body .screenshot-gallery .screenshot-caption {
 body .screenshot-gallery .screenshot-choices {
   display: flex;
   gap: 10px;
-  overflow-x: auto;
+  flex-wrap: wrap;
   padding: 4px;
-  scroll-snap-type: x proximity;
 }
 body .screenshot-gallery .screenshot-choices button {
-  flex: 0 0 clamp(120px, 25vw, 174px);
+  flex: 1 1 clamp(110px, 25vw, 150px);
+  min-width: 0;
+  max-width: 174px;
   display: grid;
   align-content: start;
   gap: 8px;
@@ -232,7 +233,6 @@ body .screenshot-gallery .screenshot-choices button {
   font-size: .82rem;
   text-align: start;
   cursor: pointer;
-  scroll-snap-align: start;
 }
 body .screenshot-gallery .screenshot-choices img {
   width: 100%;
@@ -321,3 +321,6 @@ body .project-case-study .prose p + p { margin-top: 1em; }
   body main :is(.actions, .hero-buttons) { gap: 10px !important; }
   body .project-case-study .hero { overflow-wrap: anywhere; }
 }
+
+body :is(code, kbd, samp, pre) { font-variant-numeric: slashed-zero; }
+body blockquote { hanging-punctuation: first last; }
