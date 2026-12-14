@@ -1,9 +1,11 @@
 import {supabase} from './supabase-client.js';
-const palettes={"midnight":["#0E1A2B","#192A3D","#F5F5F1","#C2CFD9","#66D9BE"],"forest":["#101F1B","#1B332B","#F3F6F0","#A9C3B5","#8CE0B8"],"graphite":["#15171D","#232731","#F7F7F9","#B9C0CD","#B4C7FF"],"ivory":["#F5F3EE","#FFFFFF","#202C36","#52616D","#186A69"]};
-const valid=(v)=>Object.hasOwn(palettes,v)?v:'midnight';
+const palettes={"midnight":["#0E1A2B","#192A3D","#F5F5F1","#C2CFD9","#66D9BE"],"forest":["#101F1B","#1B332B","#F3F6F0","#A9C3B5","#8CE0B8"],"graphite":["#242424","#2E2E2E","#F5F5F5","#C8C8C8","#C4CFFF"],"ivory":["#F5F3EE","#FFFFFF","#202C36","#52616D","#186A69"]};
+const valid=(v)=>Object.hasOwn(palettes,v)?v:'graphite';
 function apply(preset){
  const p=valid(preset), [bg,surface,ink,muted,accent]=palettes[p];
  const root=document.documentElement;
+ const chrome=document.querySelector('meta[name="theme-color"]');
+ if(chrome)chrome.content=bg;
  root.dataset.portfolioTheme=p;
  const vars={'--pt-bg':bg,'--pt-surface':surface,'--pt-ink':ink,'--pt-muted':muted,'--pt-accent':accent,'--ui-bg':bg,'--ui-bg-alt':surface,'--ui-paper':surface,'--ui-text':ink,'--ui-secondary':muted,'--ui-tertiary':muted,'--ui-teal':accent,'--ui-gold':accent,'--ui-focus':accent,'--ui-border':muted,'--ui-line':surface,'--finish-bg':bg,'--finish-surface':surface,'--finish-text':ink,'--finish-muted':muted,'--finish-gold':accent,'--finish-teal':accent};
  for(const [k,v] of Object.entries(vars))root.style.setProperty(k,v);
@@ -13,7 +15,7 @@ const form=document.getElementById('portfolio-appearance-form');
 const status=document.getElementById('portfolio-appearance-status');
 const iconDefaults={portfolio_icon_style:'rounded',portfolio_icon_size:'72',portfolio_icon_image:'',portfolio_home_icon:'default'};
 const keys=['portfolio_theme','portfolio_app_theme',...Object.keys(iconDefaults)];
-let original={portfolio_theme:'midnight',portfolio_app_theme:'shared',...iconDefaults};
+let original={portfolio_theme:'graphite',portfolio_app_theme:'shared',...iconDefaults};
 function renderIcon(node,settings){
  const size=Math.max(44,Math.min(110,Number(settings.portfolio_icon_size)||72));
  const shape=settings.portfolio_icon_style;
@@ -26,7 +28,7 @@ function applyBrand(settings){
  if(logo&&settings.portfolio_icon_image){let mark=logo.querySelector('.managed-brand-icon');if(!mark){mark=document.createElement('span');mark.className='managed-brand-icon';logo.prepend(mark)}renderIcon(mark,settings);mark.style.width='36px';mark.style.height='36px';mark.style.marginRight='8px'}
  if(settings.portfolio_icon_image){try{const url=new URL(settings.portfolio_icon_image);if(url.protocol==='https:'){let link=document.querySelector('link[data-managed-favicon]');if(!link){link=document.createElement('link');link.rel='icon';link.dataset.managedFavicon='1';document.head.append(link)}link.href=url.href}}catch{}}
 }
-try { apply(localStorage.getItem('portfolioTheme')||'midnight'); } catch { apply('midnight'); }
+try { apply(localStorage.getItem('portfolioTheme')||'graphite'); } catch { apply('graphite'); }
 async function load(){
  const {data,error}=await supabase.from('site_settings').select('setting_key,setting_value').in('setting_key',keys);
  if(error){if(status)status.textContent='Could not load appearance: '+error.message;return;}
