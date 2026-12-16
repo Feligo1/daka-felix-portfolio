@@ -558,7 +558,7 @@
     <link rel="stylesheet" href="public-finish-v15.css?v=1">
 <link rel="stylesheet" href="portfolio-appearance.css?v=solid-charcoal-2"><link rel="icon" href="feligo-brand/favicon.ico">
     <link rel="stylesheet" href="home-photo.css">
-<link rel="stylesheet" href="portfolio-layout.css">
+<link rel="stylesheet" href="portfolio-layout.css?v=phone-2">
 </head>
 <body class="portfolio-home">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -584,6 +584,8 @@
                 <a href="expertise.html">Skills</a>
                 <a href="certificates.html">Certificates</a>
                 <a href="journal.html">Journal</a>
+                <a class="phone-link" href="contact.html">Contact</a>
+                <a class="phone-link" href="assets/documents/Felix_Daka_CV.pdf" download="Felix_Daka_CV.pdf">Download CV</a>
                 
         </div>
       </div>
@@ -593,22 +595,25 @@
 
 
     <section class="home-hero" id="home" aria-labelledby="heroTitle">
-        <div class="home-hero-media">
-            <img src="felix.jpg" srcset="felix-mobile.webp 800w, felix-hero.webp 1600w" sizes="(max-width: 760px) 100vw, 74vw" alt="" id="profileImage" fetchpriority="high" decoding="async">
-        </div>
         <div class="container home-hero-content">
             <div class="home-hero-copy">
                 <h1 id="heroTitle">Felix Daka</h1>
                 <p class="home-hero-role" id="heroNickname">Computer Scientist</p>
-                <p class="home-hero-description" id="heroDescription">I build software for Zambian businesses and farmers, including Ubulimi, a platform for comparing crop prices across markets.</p>
+                <p class="home-hero-description" id="heroDescription">I build software in Zambia. My project Ubulimi helps farmers compare crop prices across markets.</p>
                 <div id="specialtiesContainer" hidden></div>
-                <div class="home-hero-actions">
-                    <a href="projects.html">View projects <span aria-hidden="true">↗</span></a>
-                    <a href="assets/documents/Felix_Daka_CV.pdf" download="Felix_Daka_CV.pdf">Download CV</a>
-
-                </div>
             </div>
+            <div class="home-hero-media">
+                <img src="felix.jpg" srcset="felix-mobile.webp 800w, felix-hero.webp 1600w" sizes="(max-width: 760px) 100vw, 74vw" alt="" id="profileImage" fetchpriority="high" decoding="async">
+            </div>
+            <div class="phone-facts" aria-label="Experience and training">
+                <a href="about.html"><strong>2</strong> ICT placements</a>
+                <a href="certificates.html"><strong>7</strong> Completed courses</a>
+            </div>
+            <div class="home-hero-actions">
+                <a href="projects.html">View projects <span aria-hidden="true">↗</span></a>
+                <a href="assets/documents/Felix_Daka_CV.pdf" download="Felix_Daka_CV.pdf">Download CV</a>
 
+            </div>
         </div>
     </section>
 
@@ -717,7 +722,7 @@
                 const settings = await getSiteSettings()
                 const title = settings.hero_title || 'Felix Daka'
                 const nickname = settings.hero_nickname || 'Computer Scientist'
-                const description = settings.hero_description || 'I build software for Zambian businesses and farmers, including Ubulimi, a platform for comparing crop prices across markets.'
+                const description = settings.hero_description || 'I build software in Zambia. My project Ubulimi helps farmers compare crop prices across markets.'
                 const tags = settings.specialty_tags || '["IT Support","Networking","Cybersecurity","Java","Cloud Computing"]'
                 
                 document.getElementById('heroTitle').textContent = title

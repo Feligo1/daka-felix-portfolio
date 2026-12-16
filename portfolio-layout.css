@@ -330,3 +330,123 @@ body .career-credentials a {
     color: var(--portfolio-accent);
     text-underline-offset: 4px;
 }
+
+body.portfolio-home #home .home-hero-content { position: static !important; }
+body.portfolio-home #home .phone-facts,
+body.portfolio-home #mainHeader #menuContent .phone-link { display: none !important; }
+
+@media (max-width: 760px) {
+    html body.portfolio-home {
+        --phone-paper: #faf9f6;
+        --phone-ink: #15171b;
+        --phone-edge: clamp(18px, 5.5vw, 32px);
+        padding-top: 0 !important;
+    }
+    html body.portfolio-home #mainHeader.site-header {
+        --pt-ink: var(--phone-ink);
+        --portfolio-accent: var(--phone-ink);
+        top: 0 !important;
+        width: 100% !important;
+        height: 58px !important;
+        background: var(--phone-paper) !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+    html body.portfolio-home #mainHeader .header-container {
+        width: calc(100% - 2 * var(--phone-edge)) !important;
+    }
+    html body.portfolio-home #mainHeader.site-header .header-contact,
+    html body.portfolio-home #mainHeader .menu-label,
+    html body.portfolio-home #home .home-hero-actions a[download],
+    html body.portfolio-home .career-credentials {
+        display: none !important;
+    }
+    html body.portfolio-home #mainHeader.site-header #menuBtn {
+        background: transparent !important;
+        color: var(--phone-ink) !important;
+        border: 0 !important;
+        padding: 0 !important;
+    }
+    html body.portfolio-home #mainHeader #menuContent {
+        --pt-ink: #fff;
+        --portfolio-accent: #ffd9bd;
+        max-height: calc(100dvh - 82px);
+    }
+    html body.portfolio-home #mainHeader #menuContent .phone-link { display: flex !important; }
+    html body.portfolio-home #main-content { padding-top: 0 !important; }
+    html body.portfolio-home #home.home-hero {
+        display: block;
+        min-height: 0;
+        padding: 58px 0 24px;
+        background: var(--phone-paper) !important;
+        color: var(--phone-ink);
+    }
+    html body.portfolio-home #home .home-hero-content {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 0 !important;
+    }
+    html body.portfolio-home #home .home-hero-copy {
+        max-width: none;
+        padding: 14px var(--phone-edge) 20px;
+        text-align: left;
+    }
+    html body.portfolio-home #home #heroTitle,
+    html body.portfolio-home #home #heroNickname {
+        margin: 0 !important;
+        font: 500 clamp(2rem, 8.8vw, 3rem)/1.07 "DM Sans", sans-serif !important;
+        letter-spacing: -.05em !important;
+        color: var(--phone-ink) !important;
+        text-align: left !important;
+        text-wrap: balance;
+    }
+    html body.portfolio-home #home #heroDescription {
+        margin: 12px 0 0 !important;
+        font-size: 1rem !important;
+        line-height: 1.45 !important;
+        color: #404247 !important;
+    }
+    html body.portfolio-home #home .home-hero-media {
+        position: relative;
+        z-index: auto;
+        height: clamp(210px, 38svh, 440px);
+    }
+    html body.portfolio-home #home .home-hero-media::after { content: none; }
+    html body.portfolio-home #home .home-hero-media #profileImage {
+        width: 100% !important;
+        height: 100% !important;
+        object-position: center 18%;
+        border-radius: 0 !important;
+    }
+    html body.portfolio-home #home .phone-facts {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 18px var(--phone-edge);
+    }
+    html body.portfolio-home #home .phone-facts a {
+        font: 500 .9rem/1.35 "DM Sans", sans-serif;
+        color: var(--phone-ink) !important;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+    }
+    #home .phone-facts a + a { border-left: 1px solid #d3d1cc; padding-left: 4vw; }
+    #home .phone-facts strong { display: block; font-size: 1.5rem; }
+    html body.portfolio-home #home .home-hero-actions {
+        display: block;
+        margin: 0 var(--phone-edge);
+    }
+    html body.portfolio-home #home .home-hero-actions a:first-child {
+        width: 100%;
+        background: var(--phone-ink) !important;
+        color: white !important;
+        border: 0;
+        border-radius: 6px;
+        font-size: 1rem;
+        min-height: 50px !important;
+    }
+    html body.portfolio-home #home a:focus-visible { outline-color: #2467ba; }
+}
