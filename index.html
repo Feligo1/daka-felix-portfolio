@@ -557,6 +557,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="design-system-v12.css?v=solid-charcoal-2">
     <link rel="stylesheet" href="public-finish-v15.css?v=1">
 <link rel="stylesheet" href="portfolio-appearance.css?v=solid-charcoal-2"><link rel="icon" href="feligo-brand/favicon.ico">
+
+<style id="fullscreen-portrait-hero">
+body:has(#home.hero) main#main-content {padding-top:0!important;margin-top:0!important}
+body:has(#home.hero) #mainHeader:not(.scrolled){background:rgba(24,24,24,.28)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:none!important;color:#fff}
+body:has(#home.hero) #mainHeader:not(.scrolled) :is(.logo,.primary-nav a,.menu-btn){color:#fff!important}
+#home.hero{position:relative!important;isolation:isolate;display:flex!important;align-items:center!important;min-height:100svh!important;height:auto!important;padding:110px 0 100px!important;margin:0!important;background:#242424!important;border:0!important;border-radius:0!important;overflow:hidden!important}
+#home.hero::before{content:none!important}
+#home.hero .hero-content{position:static!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;max-width:1320px!important;padding-inline:clamp(24px,7vw,100px)!important}
+#home.hero .hero-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;padding:0!important;z-index:-2!important;border:0!important;border-radius:0!important;animation:none!important;overflow:hidden!important;background:#242424!important}
+#home.hero #profileImage{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:70% 35%;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;filter:none!important}
+#home.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(18,18,18,.94),rgba(18,18,18,.72) 38%,rgba(18,18,18,.12) 85%);pointer-events:none}
+#home.hero .hero-text{position:relative!important;z-index:1!important;max-width:650px!important;width:100%!important;text-align:left!important;padding:0!important;background:none!important;color:#fff!important}
+#home.hero .nickname{display:block!important;background:none!important;border:0!important;padding:0!important;color:#e1e1e1!important;text-transform:uppercase;letter-spacing:.18em;font-size:.75rem!important;margin-bottom:20px!important}
+#home.hero h1{font-size:clamp(3.4rem,8vw,7rem)!important;line-height:.98!important;letter-spacing:-.065em!important;color:#fff!important;margin:0 0 18px!important}
+#home.hero .career-headline{font-size:clamp(1.05rem,2vw,1.5rem)!important;color:#f1f1f1!important;font-weight:500!important;margin:0 0 16px!important}
+#home.hero #heroDescription{color:#e0e0e0!important;max-width:490px!important;font-size:1rem!important;line-height:1.7!important}
+#home.hero .hero-buttons{justify-content:flex-start!important;gap:12px!important;margin-top:26px!important}
+#home.hero .hero-buttons .btn{border-radius:40px!important;min-width:0!important;padding:13px 22px!important}
+#home.hero .hero-buttons .btn-secondary,#home.hero .hero-buttons .btn-outline{background:rgba(25,25,25,.4)!important;color:#fff!important;border:1px solid rgba(255,255,255,.65)!important}
+#home.hero .hero-scroll{position:absolute;bottom:28px;left:clamp(24px,7vw,100px);color:#fff;text-decoration:none;font-size:.8rem;letter-spacing:.06em;z-index:2}
+@media(max-width:767px){#home.hero{align-items:flex-end!important;padding:100px 0 85px!important;min-height:100svh!important}#home.hero #profileImage{object-position:50% 22%}#home.hero::after{background:linear-gradient(0deg,rgba(18,18,18,.97),rgba(18,18,18,.76) 32%,rgba(18,18,18,.12) 76%)}#home.hero h1{font-size:clamp(3rem,12vw,5rem)!important}#home.hero .hero-buttons{gap:8px!important}#home.hero .hero-buttons .btn{font-size:.85rem!important;padding:11px 16px!important}#home.hero .hero-scroll{bottom:22px}}
+@media(prefers-reduced-motion:reduce){#home.hero *{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -607,7 +630,8 @@
                 <img src="https://pthcviwhcsluovdekjub.supabase.co/storage/v1/object/public/portfolio-images/profile_image_url/1794735080386_7mvk2.webp" alt="Felix Daka" class="profile-img" id="profileImage" fetchpriority="high" decoding="async">
             </div>
         </div>
-    </section>
+    <a class="hero-scroll" href="#project">Scroll down ↓</a>
+</section>
 
     <div class="career-credentials" aria-label="Professional credentials"><div class="container"><p><strong>BSc Computer Science (Credit)</strong><span class="credential-separator" aria-hidden="true">·</span> Mulungushi University <span class="credential-separator" aria-hidden="true">·</span> <strong>2 ICT placements</strong> <span class="credential-separator" aria-hidden="true">·</span> <strong>7 completed courses</strong></p></div></div>
 
