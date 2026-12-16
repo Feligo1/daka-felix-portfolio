@@ -333,7 +333,7 @@ body .career-credentials a {
 
 body.portfolio-home #home .home-hero-content { position: static !important; }
 body.portfolio-home #home .phone-facts,
-body.portfolio-home #mainHeader #menuContent .phone-link { display: none !important; }
+body #mainHeader #menuContent .phone-link { display: none !important; }
 
 @media (max-width: 760px) {
     html body.portfolio-home {
@@ -373,7 +373,7 @@ body.portfolio-home #mainHeader #menuContent .phone-link { display: none !import
         --portfolio-accent: #ffd9bd;
         max-height: calc(100dvh - 82px);
     }
-    html body.portfolio-home #mainHeader #menuContent .phone-link { display: flex !important; }
+    html body #mainHeader #menuContent .phone-link { display: flex !important; }
     html body.portfolio-home #main-content { padding-top: 0 !important; }
     html body.portfolio-home #home.home-hero {
         display: block;
@@ -449,4 +449,71 @@ body.portfolio-home #mainHeader #menuContent .phone-link { display: none !import
         min-height: 50px !important;
     }
     html body.portfolio-home #home a:focus-visible { outline-color: #2467ba; }
+}
+
+#mainHeader .phone-identity { display: none; }
+@media (max-width: 760px) {
+    html body #mainHeader.site-header {
+        --nav-ink: #141320;
+        --pt-ink: var(--nav-ink);
+        height: 58px !important;
+        background: #faf9f6 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    html body #mainHeader.site-header .header-container {
+        width: calc(100% - 2 * clamp(18px, 5.5vw, 32px)) !important;
+        justify-content: space-between !important;
+    }
+    html body #mainHeader.site-header .logo .official-brand-mark,
+    html body #mainHeader.site-header .logo .brand-name,
+    html body #mainHeader.site-header .header-contact,
+    html body #mainHeader.site-header .menu-label { display: none !important; }
+    #mainHeader.site-header .logo .phone-identity {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font: 800 1.16rem/1.2 "DM Sans", system-ui, sans-serif;
+        letter-spacing: -.045em;
+        color: var(--nav-ink) !important;
+    }
+    #mainHeader .phone-identity::before {
+        content: "FD";
+        display: grid;
+        place-items: center;
+        width: 27px;
+        height: 27px;
+        border-radius: 7px;
+        background: #6022ce;
+        color: white;
+        font: 800 13px/1 system-ui, sans-serif;
+        letter-spacing: -.06em;
+    }
+    html body #mainHeader.site-header #menuBtn {
+        width: 44px;
+        height: 44px;
+        margin-right: -10px;
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        color: var(--nav-ink) !important;
+    }
+    html body #mainHeader.site-header #menuBtn .menu-glyph {
+        width: 23px;
+        height: 18px;
+    }
+    html body #mainHeader #menuBtn[aria-expanded="false"] .menu-glyph::before {
+        box-shadow: 0 7px currentColor;
+    }
+    html body #mainHeader #menuBtn[aria-expanded="true"] .menu-glyph::before,
+    html body #mainHeader #menuBtn[aria-expanded="true"] .menu-glyph::after { top: 8px; }
+    html body #mainHeader.site-header #menuContent {
+        --pt-ink: #fff;
+        --portfolio-accent: #e0ceff;
+        background: #201e29 !important;
+        max-height: calc(100dvh - 92px);
+        overflow-y: auto;
+    }
+    html body #mainHeader.site-header #menuContent a { color: #fff !important; }
+    html body #mainHeader.site-header #menuContent .phone-link { display: flex !important; }
 }
