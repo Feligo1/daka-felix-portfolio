@@ -557,8 +557,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="design-system-v12.css?v=solid-charcoal-2">
     <link rel="stylesheet" href="public-finish-v15.css?v=1">
 <link rel="stylesheet" href="portfolio-appearance.css?v=solid-charcoal-2"><link rel="icon" href="feligo-brand/favicon.ico">
+    <link rel="stylesheet" href="home-photo.css">
 </head>
-<body>
+<body class="portfolio-home">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header id="mainHeader" class="site-header">
     <div class="container header-container">
@@ -589,23 +590,23 @@
     <main id="main-content" tabindex="-1">
 
 
-    <section class="hero" id="home">
-        <div class="container hero-content">
-            <div class="hero-text">
-                <span class="nickname" id="heroNickname">Computer Science graduate</span>
-                <h1 id="heroTitle">Felix Daka</h1><p class="career-headline">IT Support · Networking · Software Development</p>
-                
-                <p id="heroDescription">I support people, solve technology problems and build practical software solutions. Experienced in ICT support and networking through placements in Zambia.</p>
-                <div class="specialties" id="specialtiesContainer" hidden></div>
-                <div class="hero-buttons">
-                    <a href="projects.html" class="btn">View Projects</a>
-                    <a href="assets/documents/Felix_Daka_CV.pdf" class="btn btn-secondary" download="Felix_Daka_CV.pdf">Download CV</a>
-                    <a href="contact.html" class="btn btn-outline">Contact Me</a>
+    <section class="home-hero" id="home" aria-labelledby="heroTitle">
+        <div class="home-hero-media">
+            <img src="felix.jpg" alt="" id="profileImage" fetchpriority="high" decoding="async">
+        </div>
+        <div class="container home-hero-content">
+            <div class="home-hero-copy">
+                <h1 id="heroTitle">Felix Daka</h1>
+                <p class="home-hero-role" id="heroNickname">Computer Science graduate</p>
+                <p class="home-hero-description" id="heroDescription">I support people, solve technology problems and build practical software. My experience includes ICT support and networking placements in Zambia.</p>
+                <div id="specialtiesContainer" hidden></div>
+                <div class="home-hero-actions">
+                    <a href="projects.html">View projects <span aria-hidden="true">↗</span></a>
+                    <a href="assets/documents/Felix_Daka_CV.pdf" download="Felix_Daka_CV.pdf">Download CV</a>
+                    <a href="contact.html">Contact me</a>
                 </div>
             </div>
-            <div class="hero-image">
-                <img src="https://pthcviwhcsluovdekjub.supabase.co/storage/v1/object/public/portfolio-images/profile_image_url/1794735080386_7mvk2.webp" alt="Felix Daka" class="profile-img" id="profileImage" fetchpriority="high" decoding="async">
-            </div>
+            <a class="home-hero-scroll" href="#project">Featured projects <span aria-hidden="true">↓</span></a>
         </div>
     </section>
 
@@ -715,17 +716,25 @@
             }
         }
         
-        // Load Profile Image
+        // Use the configured portrait when it loads and retain the bundled photo as fallback.
         async function loadProfileImage() {
             try {
                 const settings = await getSiteSettings()
-                const defaultProfile = 'https://pthcviwhcsluovdekjub.supabase.co/storage/v1/object/public/portfolio-images/profile_image_url/1794735080386_7mvk2.webp'
-                document.getElementById('profileImage').src = settings.profile_image_url || defaultProfile
+                if (!settings.profile_image_url) return
+
+                const portrait = document.getElementById('profileImage')
+                const fallback = portrait.getAttribute('src')
+                if (settings.profile_image_url === fallback) return
+
+                portrait.addEventListener('error', () => {
+                    portrait.src = fallback
+                }, { once: true })
+                portrait.src = settings.profile_image_url
             } catch (error) {
-                document.getElementById('profileImage').src = 'https://pthcviwhcsluovdekjub.supabase.co/storage/v1/object/public/portfolio-images/profile_image_url/1794735080386_7mvk2.webp'
+                console.error('Error loading profile image:', error)
             }
         }
-        
+
         // Load About Image
         async function loadAboutImage() {
             try {
