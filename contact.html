@@ -951,6 +951,25 @@
 #contactForm .chat-progress{display:flex;align-items:center;gap:14px;font-size:.8rem}
 #contactForm .chat-track{height:6px;border-radius:10px;background:var(--pt-bg,#242424);flex:1;overflow:hidden}
 #contactForm .chat-fill{height:100%;background:var(--pt-accent,#c4cfff);transition:width .25s}
+</style><style id="chat-spacious-layout">
+html body #main-content .contact-section>.container{width:100%!important;max-width:1120px!important;padding-inline:clamp(20px,5vw,64px)!important;margin:auto!important;box-sizing:border-box}
+html body #main-content .contact-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:64px!important;align-items:start!important}
+html body #main-content .contact-form-container{grid-row:1!important;width:100%!important;max-width:760px!important;min-width:0!important;justify-self:center;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body #main-content .form-header{margin:0 0 28px!important;text-align:left!important}
+html body #main-content .form-header h3{font-size:clamp(1.8rem,4vw,2.6rem)!important;line-height:1.15!important;margin-bottom:12px!important}
+html body #contactForm.chat-ready{box-sizing:border-box!important;width:100%!important;max-width:none!important;padding:clamp(20px,5vw,40px)!important;gap:24px!important;min-height:420px!important;border:0!important;box-shadow:none!important}
+html body #contactForm .chat-history{min-height:200px!important;max-height:420px!important;gap:18px!important;padding:0 0 12px!important}
+html body #contactForm .chat-bubble{font-size:1rem!important;line-height:1.55!important;padding:14px 19px!important;max-width:85%!important}
+html body #contactForm.chat-ready .form-group{width:100%!important;min-width:0!important;padding:0!important}
+html body #contactForm.chat-ready :is(input,select,textarea){box-sizing:border-box!important;min-height:56px!important;padding:14px 16px!important;font-size:16px!important}
+html body #contactForm.chat-ready textarea{min-height:140px!important}
+html body #contactForm .chat-controls{justify-content:space-between!important;gap:16px!important}
+html body #contactForm .chat-controls button{min-height:48px!important;padding:12px 22px!important}
+html body #contactForm .chat-progress{margin-top:8px!important;gap:20px!important}
+html body #main-content .contact-info{width:100%!important;max-width:760px!important;justify-self:center;min-width:0!important}
+html body #main-content .contact-details{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px!important}
+html body #main-content .contact-text{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){html body #main-content .contact-grid{gap:40px!important}html body #main-content .contact-details{grid-template-columns:1fr!important}html body #contactForm.chat-ready{padding:20px!important;gap:20px!important;min-height:380px!important}html body #contactForm .chat-history{min-height:160px!important;max-height:320px!important}html body #contactForm .chat-bubble{max-width:92%!important}}
 </style></head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
