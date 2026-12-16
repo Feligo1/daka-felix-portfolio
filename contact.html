@@ -936,7 +936,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="design-system-v12.css?v=solid-charcoal-2">
     <link rel="stylesheet" href="public-finish-v15.css?v=1">
 <link rel="stylesheet" href="portfolio-appearance.css?v=solid-charcoal-2"><link rel="icon" href="feligo-brand/favicon.ico">
-</head>
+<style>
+#contactForm.chat-ready{display:flex!important;flex-direction:column;gap:16px;padding:clamp(16px,4vw,30px);border-radius:28px;background:var(--pt-surface,#2e2e2e);color:var(--pt-ink,#fff)}
+#contactForm.chat-ready .form-group[hidden],#contactForm.chat-ready button[hidden]{display:none!important}
+#contactForm .chat-history{display:flex;flex-direction:column;gap:12px;max-height:340px;overflow:auto;padding:4px;min-height:100px}
+#contactForm .chat-bubble{align-self:flex-start;max-width:88%;padding:12px 16px;border-radius:18px 18px 18px 5px;background:var(--pt-bg,#242424);color:var(--pt-ink,#fff);overflow-wrap:anywhere;white-space:pre-wrap}
+#contactForm .chat-bubble.reply{align-self:flex-end;border-radius:18px 18px 5px 18px;background:var(--pt-accent,#c4cfff);color:var(--pt-bg,#242424)}
+#contactForm.chat-ready .form-group{margin:0!important}
+#contactForm.chat-ready .form-group label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#contactForm.chat-ready :is(input,select,textarea){width:100%;border-radius:14px!important;min-height:48px}
+#contactForm .chat-controls{display:flex;align-items:center;gap:10px}
+#contactForm .chat-controls button{border:0;border-radius:14px;padding:12px 18px;cursor:pointer;background:var(--pt-accent,#c4cfff);color:var(--pt-bg,#242424);font:inherit}
+#contactForm .chat-controls button:disabled{opacity:.4}
+#contactForm .chat-progress{display:flex;align-items:center;gap:14px;font-size:.8rem}
+#contactForm .chat-track{height:6px;border-radius:10px;background:var(--pt-bg,#242424);flex:1;overflow:hidden}
+#contactForm .chat-fill{height:100%;background:var(--pt-accent,#c4cfff);transition:width .25s}
+</style></head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- Header & Navigation -->
@@ -1456,5 +1471,16 @@
         trackDeviceVisit()
     </script>
 <script type="module" src="portfolio-appearance.js?v=solid-charcoal-2"></script><div data-feligo-brand style="display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;font:13px Segoe UI,Arial,sans-serif;flex-wrap:wrap"><span>Felix</span><img src="feligo-brand/logo.png" alt="Felix" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"><img src="feligo-brand/tech-guy.png" alt="Tech Guy" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"></div>
-</body>
+<script>
+(()=>{const f=document.getElementById('contactForm');if(!f)return;const groups=[...f.querySelectorAll('.form-group')],fields=groups.map(g=>g.querySelector('input,select,textarea')),submit=f.querySelector('[type=submit]');if(fields.length!==5||!submit)return;
+const prompts=["Thanks for reaching out. What's your name?","Great! What's your email address?","What would you like to talk about?","Which service best fits your inquiry?","Tell me a little more about it."];
+let step=0;const history=document.createElement('div');history.className='chat-history';history.setAttribute('role','log');history.setAttribute('aria-live','polite');f.prepend(history);
+const controls=document.createElement('div');controls.className='chat-controls';controls.innerHTML='<button type="button" class="chat-back">Back</button><button type="button" class="chat-next" aria-label="Continue">Continue →</button>';submit.before(controls);
+const progress=document.createElement('div');progress.className='chat-progress';progress.innerHTML='<div class="chat-track"><div class="chat-fill"></div></div><span></span>';f.append(progress);const back=controls.firstElementChild,next=controls.lastElementChild;
+function bubble(t,reply){const b=document.createElement('div');b.className='chat-bubble'+(reply?' reply':'');b.textContent=t;history.append(b)}
+function render(){history.replaceChildren();bubble("Let's get started!",false);for(let i=0;i<=step;i++){bubble(prompts[i],false);if(i<step)bubble(fields[i].tagName==='SELECT'?fields[i].selectedOptions[0].text:fields[i].value,true)}groups.forEach((g,i)=>g.hidden=i!==step);back.disabled=step===0;next.hidden=step===4;submit.hidden=step!==4;progress.querySelector('.chat-fill').style.width=((step+1)/5*100)+'%';progress.lastElementChild.textContent=(step+1)+' / 5';history.scrollTop=history.scrollHeight}
+function advance(){if(!fields[step].reportValidity()||!fields[step].value.trim())return;if(step<4){step++;render();fields[step].focus()}}
+next.addEventListener('click',advance);back.addEventListener('click',()=>{if(step>0){step--;render();fields[step].focus()}});f.addEventListener('keydown',e=>{if(e.key==='Enter'&&step<4&&e.target===fields[step]){e.preventDefault();advance()}});f.addEventListener('submit',e=>{if(step<4){e.preventDefault();e.stopImmediatePropagation();advance()}},true);f.addEventListener('reset',()=>setTimeout(()=>{step=0;render()},0));f.classList.add('chat-ready');render();
+})();
+</script></body>
 </html>
