@@ -936,6 +936,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="design-system-v12.css?v=solid-charcoal-2">
     <link rel="stylesheet" href="public-finish-v15.css?v=1">
 <link rel="stylesheet" href="portfolio-appearance.css?v=solid-charcoal-2"><link rel="icon" href="feligo-brand/favicon.ico">
+<link rel="stylesheet" href="portfolio-layout.css">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -1066,29 +1067,29 @@
                         <p>Leave a message and I will get back to you.</p>
                     </div>
                     
-                    <div class="form-message" id="formMessage"></div>
+                    <div class="form-message" id="formMessage" role="status"></div>
                     
                     <form id="contactForm">
                         <div class="form-group">
-                            <label for="name"><i class="fas fa-user"></i> Your Name *</label>
-                            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                            <label for="name"><i class="fas fa-user"></i> What’s your name?</label>
+                            <input type="text" id="name" name="name" autocomplete="name" placeholder="Enter your full name" required>
                             <div class="error-message">Please enter your name</div>
                         </div>
                         
                         <div class="form-group">
-                            <label for="email"><i class="fas fa-envelope"></i> Your Email *</label>
-                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                            <label for="email"><i class="fas fa-envelope"></i> Where can I reply?</label>
+                            <input type="email" id="email" name="email" autocomplete="email" placeholder="Enter your email address" required>
                             <div class="error-message">Please enter a valid email address</div>
                         </div>
                         
                         <div class="form-group">
-                            <label for="subject"><i class="fas fa-tag"></i> Subject *</label>
+                            <label for="subject"><i class="fas fa-tag"></i> What’s the subject?</label>
                             <input type="text" id="subject" name="subject" placeholder="What is this regarding?" required>
                             <div class="error-message">Please enter a subject</div>
                         </div>
                         
                         <div class="form-group">
-                            <label for="service"><i class="fas fa-cogs"></i> Service Needed *</label>
+                            <label for="service"><i class="fas fa-cogs"></i> What can I help with?</label>
                             <select id="service" name="service" required>
                                 <option value="" disabled selected>Select a service</option>
                                 <option value="networking">Networking Solutions</option>
@@ -1104,7 +1105,7 @@
                         </div>
                         
                         <div class="form-group">
-                            <label for="message"><i class="fas fa-comment"></i> Your Message *</label>
+                            <label for="message"><i class="fas fa-comment"></i> What would you like me to know?</label>
                             <textarea id="message" name="message" placeholder="Describe your project or inquiry in detail..." required></textarea>
                             <div class="error-message">Please enter your message</div>
                         </div>
@@ -1145,12 +1146,28 @@
        <strong>Felix Daka <span>(Tech Guy)</span></strong>
        <p id="footerText">Computer Science graduate · Zambia</p>
      </div>
-     <div class="site-footer-links" id="socialIcons">
+     <nav class="footer-directory" aria-label="Portfolio">
+       <strong>Portfolio</strong>
+       <a href="projects.html">Projects</a>
+       <a href="expertise.html">Skills</a>
+       <a href="journal.html">Journal</a>
+     </nav>
+     <nav class="footer-directory" aria-label="Background">
+       <strong>Background</strong>
+       <a href="about.html">About Felix</a>
+       <a href="certificates.html">Certificates</a>
+       <a href="recommendations.html">Recommendations</a>
+     </nav>
+     <div class="footer-directory">
+       <strong>Connect</strong>
+       <a href="contact.html">Contact me</a>
+       <div class="site-footer-links" id="socialIcons">
        <a href="https://github.com/Feligo1" target="_blank" rel="noopener noreferrer">GitHub</a>
        <a href="https://www.linkedin.com/in/felix-daka-5b6058212" target="_blank" rel="noopener noreferrer">LinkedIn</a>
        <a href="https://www.facebook.com/share/1AJKpFspAB/" target="_blank" rel="noopener noreferrer">Facebook</a>
        <a href="https://wa.me/260774496821" target="_blank" rel="noopener noreferrer">WhatsApp</a>
      </div>
+   </div>
    </div>
    <div class="site-footer-bottom">
      <span>© 2026 Felix Daka. All rights reserved.</span>
@@ -1348,6 +1365,7 @@
                 const { isValid, errors } = validateForm(formData);
                 
                 if (!isValid) {
+                    formMessage.style.display = "block";
                     formMessage.className = 'form-message error';
                     formMessage.innerHTML = `
                         <i class="fas fa-exclamation-circle"></i>
@@ -1366,7 +1384,8 @@
                 submitBtn.disabled = true;
                 
                 // Hide any previous messages
-                formMessage.style.display = 'none';
+                formMessage.style.removeProperty('display');
+                formMessage.className = 'form-message';
                 
                 try {
                     // Save to localStorage as backup
@@ -1403,6 +1422,7 @@
                         <p style="margin: 10px 0 0 0; font-weight: normal;">Your message has been saved locally. Please try again or contact me directly via email.</p>
                     `;
                 } finally {
+                    formMessage.style.display = 'block';
                     // Reset button
                     submitBtn.innerHTML = originalText;
                     submitBtn.disabled = false;
@@ -1456,5 +1476,6 @@
         trackDeviceVisit()
     </script>
 <script type="module" src="portfolio-appearance.js?v=solid-charcoal-2"></script><div data-feligo-brand style="display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;font:13px Segoe UI,Arial,sans-serif;flex-wrap:wrap"><span>Felix</span><img src="feligo-brand/logo.png" alt="Felix" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"><img src="feligo-brand/tech-guy.png" alt="Tech Guy" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"></div>
+<script src="contact-steps.js"></script>
 </body>
 </html>

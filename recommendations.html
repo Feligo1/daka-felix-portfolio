@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="design-system-v12.css?v=solid-charcoal-2">
     <link rel="stylesheet" href="public-finish-v15.css?v=1">
 <link rel="stylesheet" href="portfolio-appearance.css?v=solid-charcoal-2"><link rel="icon" href="feligo-brand/favicon.ico">
+<link rel="stylesheet" href="portfolio-layout.css">
 </head><body><a class="skip-link" href="#main">Skip to content</a><header id="mainHeader" class="site-header">
     <div class="container header-container">
       <a class="logo" href="index.html" aria-label="Felix Daka — Home"><span class="brand-mark" aria-hidden="true">▣</span><span class="brand-name">Felix Daka <span class="brand-alias">(Tech Guy)</span></span></a>
@@ -39,16 +40,32 @@
        <strong>Felix Daka <span>(Tech Guy)</span></strong>
        <p id="footerText">Computer Science graduate · Zambia</p>
      </div>
-     <div class="site-footer-links" id="socialIcons">
+     <nav class="footer-directory" aria-label="Portfolio">
+       <strong>Portfolio</strong>
+       <a href="projects.html">Projects</a>
+       <a href="expertise.html">Skills</a>
+       <a href="journal.html">Journal</a>
+     </nav>
+     <nav class="footer-directory" aria-label="Background">
+       <strong>Background</strong>
+       <a href="about.html">About Felix</a>
+       <a href="certificates.html">Certificates</a>
+       <a href="recommendations.html">Recommendations</a>
+     </nav>
+     <div class="footer-directory">
+       <strong>Connect</strong>
+       <a href="contact.html">Contact me</a>
+       <div class="site-footer-links" id="socialIcons">
        <a href="https://github.com/Feligo1" target="_blank" rel="noopener noreferrer">GitHub</a>
        <a href="https://www.linkedin.com/in/felix-daka-5b6058212" target="_blank" rel="noopener noreferrer">LinkedIn</a>
        <a href="https://www.facebook.com/share/1AJKpFspAB/" target="_blank" rel="noopener noreferrer">Facebook</a>
        <a href="https://wa.me/260774496821" target="_blank" rel="noopener noreferrer">WhatsApp</a>
      </div>
    </div>
+   </div>
    <div class="site-footer-bottom">
      <span>© 2026 Felix Daka. All rights reserved.</span>
      <small>Anonymous analytics are used to understand site visits; no names are collected in visit records.</small>
    </div>
- </footer><script type="module">import{supabase}from './supabase-client.js';import{el,showError}from './portfolio-v2.js';const root=document.querySelector('#recommendations');const{data,error}=await supabase.from('portfolio_recommendations').select('person_name,job_title,organization,quote').eq('is_published',true).eq('permission_confirmed',true).order('created_at',{ascending:false});root.replaceChildren();if(error){console.error(error);showError(root,'Recommendations are temporarily unavailable.')}else if(!data?.length){showError(root,'Professional recommendations will appear here once they have been verified and approved for publication.')}else for(const r of data){const card=el('article','',{class:'card'}),body=el('div','',{class:'body'});body.append(el('p','“'+r.quote+'”'),el('h3',r.person_name),el('p',[r.job_title,r.organization].filter(Boolean).join(' · ')));card.append(body);root.append(card)}</script><script type="module" src="portfolio-appearance.js?v=solid-charcoal-2"></script><div data-feligo-brand style="display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;font:13px Segoe UI,Arial,sans-serif;flex-wrap:wrap"><span>Felix</span><img src="feligo-brand/logo.png" alt="Felix" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"><img src="feligo-brand/tech-guy.png" alt="Tech Guy" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"></div>
+ </footer><script type="module">import{supabase}from './supabase-client.js';import{el,showError}from './portfolio-v2.js';const root=document.querySelector('#recommendations');const{data,error}=await supabase.from('portfolio_recommendations').select('person_name,job_title,organization,quote').eq('is_published',true).eq('permission_confirmed',true).order('created_at',{ascending:false});root.replaceChildren();if(error){console.error(error);showError(root,'Recommendations are temporarily unavailable.')}else if(!data?.length){showError(root,'Professional recommendations will appear here once they have been verified and approved for publication.')}else for(const r of data){const card=el('article','',{class:'card'}),body=el('div','',{class:'body'});body.append(el('blockquote',r.quote),el('h3',r.person_name),el('p',[r.job_title,r.organization].filter(Boolean).join(' · ')));card.append(body);root.append(card)}</script><script type="module" src="portfolio-appearance.js?v=solid-charcoal-2"></script><div data-feligo-brand style="display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;font:13px Segoe UI,Arial,sans-serif;flex-wrap:wrap"><span>Felix</span><img src="feligo-brand/logo.png" alt="Felix" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"><img src="feligo-brand/tech-guy.png" alt="Tech Guy" style="width:132px;height:auto;background:white;border-radius:5px;padding:4px" loading="lazy"></div>
 </body></html>
