@@ -572,8 +572,9 @@
                 <a href="expertise.html">Skills</a>
                 <a href="certificates.html">Certificates</a>
                 <a href="journal.html">Journal</a>
-                <a href="contact.html">Contact</a>
+                
       </nav>
+      <a class="header-contact" href="contact.html">Contact</a>
       <div class="menu-container">
         <button class="menu-btn" id="menuBtn" type="button" aria-controls="menuContent" aria-expanded="false" aria-label="Open navigation menu"><span class="menu-label">Menu</span><span class="menu-glyph" aria-hidden="true"></span></button>
         <div class="menu-content" id="menuContent" aria-label="Mobile navigation">
@@ -583,7 +584,7 @@
                 <a href="expertise.html">Skills</a>
                 <a href="certificates.html">Certificates</a>
                 <a href="journal.html">Journal</a>
-                <a href="contact.html">Contact</a>
+                
         </div>
       </div>
     </div>
@@ -598,20 +599,20 @@
         <div class="container home-hero-content">
             <div class="home-hero-copy">
                 <h1 id="heroTitle">Felix Daka</h1>
-                <p class="home-hero-role" id="heroNickname">Computer Science graduate</p>
-                <p class="home-hero-description" id="heroDescription">I build software and work on computer networks in Zambia.</p>
+                <p class="home-hero-role" id="heroNickname">Computer Scientist</p>
+                <p class="home-hero-description" id="heroDescription">I build software for Zambian businesses and farmers, including Ubulimi, a platform for comparing crop prices across markets.</p>
                 <div id="specialtiesContainer" hidden></div>
                 <div class="home-hero-actions">
                     <a href="projects.html">View projects <span aria-hidden="true">↗</span></a>
                     <a href="assets/documents/Felix_Daka_CV.pdf" download="Felix_Daka_CV.pdf">Download CV</a>
-                    <a href="contact.html">Contact me</a>
+
                 </div>
             </div>
-            <a class="home-hero-scroll" href="#project">Featured projects <span aria-hidden="true">↓</span></a>
+
         </div>
     </section>
 
-    <div class="career-credentials" aria-label="Professional credentials"><div class="container"><p><strong>BSc Computer Science (Credit)</strong><span class="credential-separator" aria-hidden="true">·</span> Mulungushi University <span class="credential-separator" aria-hidden="true">·</span> <strong>2 ICT placements</strong> <span class="credential-separator" aria-hidden="true">·</span> <strong>7 completed courses</strong></p></div></div>
+    <div class="career-credentials" aria-label="Professional credentials"><div class="container"><p><strong>BSc Computer Science (Credit)</strong><span class="credential-separator" aria-hidden="true">·</span> Mulungushi University <span class="credential-separator" aria-hidden="true">·</span> <strong><a href="about.html">2 ICT placements</a></strong> <span class="credential-separator" aria-hidden="true">·</span> <strong><a href="certificates.html">7 completed courses</a></strong></p></div></div>
 
     <section class="featured-work" id="project" aria-labelledby="featured-title">
         <div class="container">
@@ -715,8 +716,8 @@
             try {
                 const settings = await getSiteSettings()
                 const title = settings.hero_title || 'Felix Daka'
-                const nickname = settings.hero_nickname || 'Computer Science graduate'
-                const description = settings.hero_description || 'I build software and work on computer networks in Zambia.'
+                const nickname = settings.hero_nickname || 'Computer Scientist'
+                const description = settings.hero_description || 'I build software for Zambian businesses and farmers, including Ubulimi, a platform for comparing crop prices across markets.'
                 const tags = settings.specialty_tags || '["IT Support","Networking","Cybersecurity","Java","Cloud Computing"]'
                 
                 document.getElementById('heroTitle').textContent = title
