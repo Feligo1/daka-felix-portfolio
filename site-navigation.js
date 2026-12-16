@@ -77,7 +77,7 @@
  }
  const name=logo?.querySelector('.brand-name');
  if(name)name.hidden=true;
- if(logo)logo.setAttribute('aria-label','FELIGO Portfolio home');
+ if(logo)logo.setAttribute('aria-label','Felix Daka — Home');
 
  const footer=document.querySelector('.site-footer-summary');
  const footerName=footer?.querySelector('strong');
