@@ -225,3 +225,18 @@ html body #mainHeader #menuBtn[aria-expanded="true"] .menu-glyph::after {
 html body #experience .timeline-item {
   margin: 0 !important;
 }
+
+
+/* Shared reference-style navigation */
+html body #mainHeader.site-header{position:fixed!important;inset:0 0 auto!important;width:100%!important;height:76px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:color-mix(in srgb,var(--pt-bg) 78%,transparent)!important;backdrop-filter:blur(20px) saturate(135%)!important;-webkit-backdrop-filter:blur(20px) saturate(135%)!important}
+html body #mainHeader .header-container{display:flex!important;align-items:center!important;justify-content:space-between!important;max-width:1440px!important;width:100%!important;height:100%!important;padding:0 clamp(20px,5vw,72px)!important;gap:24px!important}
+html body #mainHeader .logo{flex:none!important;white-space:nowrap!important;text-decoration:none!important;font-size:1.1rem!important;font-weight:700!important}
+html body #mainHeader .brand-mark{display:none!important}
+html body #mainHeader .brand-alias{display:none!important}
+html body #mainHeader .primary-nav a{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:8px 0!important;font-size:.88rem!important;font-weight:500!important;white-space:nowrap!important;text-decoration:none!important}
+html body #mainHeader .primary-nav a::after{content:none!important}
+html body #mainHeader .primary-nav a[href="contact.html"]{border:1px solid currentColor!important;border-radius:40px!important;padding:10px 22px!important;margin-left:12px!important}
+html body:has(#home.hero) #mainHeader.site-header:not(.scrolled){background:rgba(20,20,20,.24)!important}
+html body:has(#home.hero) #mainHeader.site-header:not(.scrolled) :is(.logo,.brand-name,.primary-nav a,#menuBtn){color:#fff!important}
+@media(min-width:1050px){html body #mainHeader .primary-nav{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(16px,2vw,32px)!important;margin-left:auto!important}html body #mainHeader .menu-container{display:none!important}}
+@media(max-width:1049px){html body #mainHeader.site-header{height:64px!important}html body #mainHeader .primary-nav{display:none!important}html body #mainHeader .menu-container{display:flex!important}html body #mainHeader #menuBtn{background:transparent!important;border:1px solid currentColor!important;border-radius:40px!important;padding:8px 15px!important}html body #mainHeader .menu-content{top:48px!important;right:0!important;max-width:calc(100vw - 40px)!important}}
