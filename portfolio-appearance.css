@@ -240,3 +240,30 @@ html body:has(#home.hero) #mainHeader.site-header:not(.scrolled){background:rgba
 html body:has(#home.hero) #mainHeader.site-header:not(.scrolled) :is(.logo,.brand-name,.primary-nav a,#menuBtn){color:#fff!important}
 @media(min-width:1050px){html body #mainHeader .primary-nav{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(16px,2vw,32px)!important;margin-left:auto!important}html body #mainHeader .menu-container{display:none!important}}
 @media(max-width:1049px){html body #mainHeader.site-header{height:64px!important}html body #mainHeader .primary-nav{display:none!important}html body #mainHeader .menu-container{display:flex!important}html body #mainHeader #menuBtn{background:transparent!important;border:1px solid currentColor!important;border-radius:40px!important;padding:8px 15px!important}html body #mainHeader .menu-content{top:48px!important;right:0!important;max-width:calc(100vw - 40px)!important}}
+
+
+/* Public content sits directly on the page. Keep controls and dialogs distinct. */
+html body:not(:has(.admin-panel, .login-screen))
+:is(main, .page-content, .wrap, #career-gallery)
+:is(.card, .feature-card, .project-card, .certificate-card, .stat-card,
+    .gallery-card, .value-card, .cta-card, .form-card, .contact-form-container,
+    .contact-item, .timeline-item, .story-item, .fb-feed-post, .project-media-item) {
+    background:transparent!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+}
+
+html body #home.hero .hero-buttons :is(.hero-project-card, .hero-contact-actions) {
+    background:transparent!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    padding:0!important;
+}
+
+html body #home.hero .hero-project-icon {
+    background:transparent!important;
+    border-radius:0!important;
+    width:auto;
+}
