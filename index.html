@@ -993,13 +993,21 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
     #home.hero .career-headline { margin-bottom:10px!important; }
     #home.hero #heroDescription { max-width:38ch!important; }
     #home.hero .hero-image {
-        top:clamp(140px,17svh,190px);
-        left:40%;
-        width:55%!important;
+        top:auto;
+        bottom:0;
+        left:46%;
+        width:44%!important;
+        height:clamp(540px,78svh,760px)!important;
+        max-height:calc(100% - 130px);
     }
     #home.hero .hero-buttons {
         align-items:flex-end;
         bottom:clamp(26px,4.5svh,48px);
+    }
+}
+@media (max-width:900px) {
+    #home.hero .hero-image #profileImage[src$="/felix-hero-cutout.webp"] {
+        object-position:58% bottom;
     }
 }
 </style>
