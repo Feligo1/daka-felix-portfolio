@@ -979,6 +979,29 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
     #mainHeader.site-header .home-header-contact { margin-left:auto; min-height:38px; padding-inline:12px; }
     #home.hero .hero-buttons { padding-top:25px; padding-bottom:36px; }
 }
+@media (min-width:901px) {
+    #home.hero .hero-text {
+        padding-top:clamp(116px,14svh,154px)!important;
+        padding-inline-start:clamp(26px,4vw,64px)!important;
+        padding-inline-end:20px!important;
+    }
+    #home.hero h1 {
+        font-size:clamp(3.55rem,6.1vw,6.8rem)!important;
+        margin-bottom:14px!important;
+    }
+    #home.hero .nickname { margin-bottom:12px!important; }
+    #home.hero .career-headline { margin-bottom:10px!important; }
+    #home.hero #heroDescription { max-width:38ch!important; }
+    #home.hero .hero-image {
+        top:clamp(140px,17svh,190px);
+        left:40%;
+        width:55%!important;
+    }
+    #home.hero .hero-buttons {
+        align-items:flex-end;
+        bottom:clamp(26px,4.5svh,48px);
+    }
+}
 </style>
 </head>
 <body>
