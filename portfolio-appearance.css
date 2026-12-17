@@ -244,10 +244,11 @@ html body:has(#home.hero) #mainHeader.site-header:not(.scrolled) :is(.logo,.bran
 
 /* Public content sits directly on the page. Keep controls and dialogs distinct. */
 html body:not(:has(.admin-panel, .login-screen))
-:is(main, .page-content, .wrap, #career-gallery)
+:is(#main, #main-content, main, .page-content, .wrap, #career-gallery)
 :is(.card, .feature-card, .project-card, .certificate-card, .stat-card,
     .gallery-card, .value-card, .cta-card, .form-card, .contact-form-container,
-    .contact-item, .timeline-item, .story-item, .fb-feed-post, .project-media-item) {
+    .contact-item, .timeline-item, .story-item, .fb-feed-post, .project-media-item,
+    .expertise-row, .certificate-row, .projects-news-row, .home-cta-inner) {
     background:transparent!important;
     border:0!important;
     border-radius:0!important;
