@@ -546,6 +546,12 @@
     <link rel="stylesheet" href="responsive.css">
     <link rel="stylesheet" href="portfolio-refresh.css?v=solid-charcoal-2">
     <link rel="stylesheet" href="site-responsive-v3.css?v=solid-charcoal-2">
+    <script>
+        document.addEventListener('error', (event) => {
+            const image = event.target;
+            if (image.id === 'profileImage' && !image.src.endsWith('/felix.jpg')) image.src = 'felix.jpg';
+        }, true);
+    </script>
     <script src="site-navigation.js?v=solid-charcoal-2" defer></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="brand-unified.css?v=solid-charcoal-2">
@@ -759,6 +765,44 @@ html body #home.hero {
         padding:12px clamp(22px,6vw,56px) 28px;
     }
 }
+
+#home.hero .hero-image { visibility:visible!important; opacity:1!important; }
+#home.hero .hero-image #profileImage { opacity:1!important; visibility:visible!important; }
+@media (min-width:901px) {
+    #home.hero .hero-image { grid-area:auto!important; }
+}
+.home-expertise {
+    padding:clamp(58px,9vw,120px) 0;
+}
+.home-expertise h2 { text-align:left; margin:0 0 24px; }
+.home-expertise h2::after { content:none; }
+.home-expertise-layout {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    align-items:center;
+    gap:clamp(24px,6vw,80px);
+}
+.home-expertise img {
+    display:block;
+    width:100%;
+    height:clamp(240px,34vw,480px);
+    object-fit:cover;
+    object-position:center 38%;
+    border-radius:16px;
+}
+.home-expertise details { border-bottom:1px solid #7776; padding:14px 0; }
+.home-expertise summary { cursor:pointer; font-weight:600; min-height:34px; }
+.home-expertise details p { max-width:44ch; margin:4px 0 12px; }
+.home-expertise a { display:inline-block; margin-top:20px; }
+@media (max-width:700px) {
+    .home-expertise-layout { grid-template-columns:1fr; }
+    #home.hero .hero-text { padding-top:88px!important; }
+    #home.hero .hero-image { min-height:clamp(230px,68vw,420px); }
+}
+@media (prefers-reduced-motion:no-preference) {
+    #home.hero .hero-image #profileImage { animation:portrait-enter .55s ease-out both; }
+    @keyframes portrait-enter { from { opacity:.35; } to { opacity:1; } }
+}
 </style>
 </head>
 <body>
@@ -809,13 +853,35 @@ html body #home.hero {
                 </div>
             </div>
             <div class="hero-image">
-                <img src="https://pthcviwhcsluovdekjub.supabase.co/storage/v1/object/public/portfolio-images/profile_image_url/1794735080386_7mvk2.webp" alt="Felix Daka" class="profile-img" id="profileImage" fetchpriority="high" decoding="async">
+                <img src="felix.jpg" alt="Felix Daka" class="profile-img" id="profileImage" fetchpriority="high" decoding="async">
             </div>
         </div>
 
 </section>
 
     <div class="career-credentials" aria-label="Professional credentials"><div class="container"><p><strong>BSc Computer Science (Credit)</strong><span class="credential-separator" aria-hidden="true">·</span> Mulungushi University <span class="credential-separator" aria-hidden="true">·</span> <strong>2 ICT placements</strong> <span class="credential-separator" aria-hidden="true">·</span> <strong>7 completed courses</strong></p></div></div>
+
+    <section class="home-expertise" aria-labelledby="home-expertise-title">
+        <div class="container home-expertise-layout">
+            <img src="felix.jpg" alt="Felix Daka" loading="lazy" decoding="async">
+            <div>
+                <h2 id="home-expertise-title">How I can help</h2>
+                <details name="home-expertise" open>
+                    <summary>IT support</summary>
+                    <p>I troubleshoot Windows, software, and device problems so people can get back to work.</p>
+                </details>
+                <details name="home-expertise">
+                    <summary>Networking</summary>
+                    <p>I help set up local networks and diagnose connectivity problems.</p>
+                </details>
+                <details name="home-expertise">
+                    <summary>Software development</summary>
+                    <p>I build practical web applications, including tools that help farmers compare commodity prices.</p>
+                </details>
+                <a href="expertise.html" class="feature-view-all">Explore my skills</a>
+            </div>
+        </div>
+    </section>
 
     <section class="featured-work" id="project" aria-labelledby="featured-title">
         <div class="container">
@@ -925,10 +991,10 @@ html body #home.hero {
         async function loadProfileImage() {
             try {
                 const settings = await getSiteSettings()
-                const defaultProfile = 'https://pthcviwhcsluovdekjub.supabase.co/storage/v1/object/public/portfolio-images/profile_image_url/1794735080386_7mvk2.webp'
+                const defaultProfile = 'felix.jpg'
                 document.getElementById('profileImage').src = settings.profile_image_url || defaultProfile
             } catch (error) {
-                document.getElementById('profileImage').src = 'https://pthcviwhcsluovdekjub.supabase.co/storage/v1/object/public/portfolio-images/profile_image_url/1794735080386_7mvk2.webp'
+                document.getElementById('profileImage').src = 'felix.jpg'
             }
         }
         
