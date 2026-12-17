@@ -871,7 +871,12 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
     justify-content:center;
     gap:8px;
 }
-#home.hero .hero-buttons .hero-project-link { white-space:nowrap; }
+#home.hero .hero-buttons .btn.hero-project-link {
+    white-space:nowrap;
+    background:#9be1bd!important;
+    color:#17291f!important;
+    border-color:#9be1bd!important;
+}
 #home.hero .hero-contact-actions .btn {
     padding:8px 15px!important;
     min-height:38px!important;
@@ -882,7 +887,7 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
 }
 @media (min-width:901px) {
     #home.hero .hero-buttons { inset:auto clamp(20px,4vw,64px) 30px; align-items:center; }
-    #home.hero .hero-image { left:33%; width:56%!important; }
+    #home.hero .hero-image { left:38%; width:54%!important; }
 }
 @media (max-width:900px) {
     #home.hero .hero-buttons { justify-content:space-between!important; }
@@ -940,14 +945,14 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
             <div class="hero-buttons">
                     <div class="hero-project-actions">
                     <div class="hero-project-card">
-                        <span class="hero-project-icon" aria-hidden="true"><i class="fa-solid fa-code"></i></span>
+                        <span class="hero-project-icon" aria-hidden="true">&lt;/&gt;</span>
                         <div><strong>Ubulimi</strong><p>Market prices and tools for Zambian farmers.</p></div>
                     </div>
                     <a href="projects.html" class="btn hero-project-link">View Projects <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="hero-contact-actions">
-                    <a href="assets/documents/Felix_Daka_CV.pdf" class="btn btn-secondary" download="Felix_Daka_CV.pdf"><i class="fa-solid fa-download" aria-hidden="true"></i> Download CV</a>
-                    <a href="contact.html" class="btn btn-outline"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Contact Me</a>
+                    <a href="assets/documents/Felix_Daka_CV.pdf" class="btn btn-secondary" download="Felix_Daka_CV.pdf"><span aria-hidden="true">↓</span> Download CV</a>
+                    <a href="contact.html" class="btn btn-outline"><span aria-hidden="true">✉</span> Contact Me</a>
                 </div>
             </div>
             <div class="hero-image">
