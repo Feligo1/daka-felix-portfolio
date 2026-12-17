@@ -823,6 +823,78 @@ html body #home.hero {
 @media (min-width:901px) {
     #home.hero .hero-image { inset:clamp(78px,10vh,112px) auto 0 42%; }
 }
+html body #home.hero { border-radius:0 0 22px 22px!important; }
+#home.hero .hero-project-actions {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+#home.hero .hero-project-card {
+    display:grid;
+    grid-template-columns:auto 1fr;
+    align-items:center;
+    gap:10px;
+    max-width:205px;
+    padding:12px;
+    border:1px solid #ffffff14;
+    border-radius:14px;
+    background:#2a302e;
+    color:#fff;
+}
+#home.hero .hero-project-card p {
+    margin:2px 0 0!important;
+    font-size:.75rem;
+    line-height:1.4;
+    color:#ddd;
+}
+#home.hero .hero-project-icon {
+    display:grid;
+    place-items:center;
+    width:38px;
+    height:38px;
+    border-radius:8px;
+    background:#384940;
+    color:#9be1bd;
+}
+#home.hero .hero-contact-actions {
+    display:grid;
+    grid-template-columns:1fr;
+    gap:6px;
+    padding:10px;
+    border:1px solid #ffffff14;
+    border-radius:15px;
+    background:#2a302e;
+}
+#home.hero .hero-buttons .btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+#home.hero .hero-buttons .hero-project-link { white-space:nowrap; }
+#home.hero .hero-contact-actions .btn {
+    padding:8px 15px!important;
+    min-height:38px!important;
+    border:0!important;
+}
+#home.hero .hero-contact-actions .btn-outline {
+    background:#343b38!important;
+}
+@media (min-width:901px) {
+    #home.hero .hero-buttons { inset:auto clamp(20px,4vw,64px) 30px; align-items:center; }
+    #home.hero .hero-image { left:33%; width:56%!important; }
+}
+@media (max-width:900px) {
+    #home.hero .hero-buttons { justify-content:space-between!important; }
+}
+@media (max-width:550px) {
+    #home.hero .hero-buttons { display:grid!important; grid-template-columns:minmax(0,1fr) auto; }
+    #home.hero .hero-project-actions { align-items:flex-start; flex-direction:column; gap:7px; }
+    #home.hero .hero-project-card { padding:8px; }
+    #home.hero .hero-project-icon { width:30px; height:30px; }
+    #home.hero .hero-contact-actions { padding:7px; }
+    #home.hero .hero-contact-actions .btn { padding-inline:9px!important; white-space:nowrap; }
+}
 </style>
 </head>
 <body>
@@ -866,10 +938,16 @@ html body #home.hero {
                 <div class="specialties" id="specialtiesContainer" hidden></div>
             </div>
             <div class="hero-buttons">
-                    <a href="projects.html" class="btn">View Projects</a>
+                    <div class="hero-project-actions">
+                    <div class="hero-project-card">
+                        <span class="hero-project-icon" aria-hidden="true"><i class="fa-solid fa-code"></i></span>
+                        <div><strong>Ubulimi</strong><p>Market prices and tools for Zambian farmers.</p></div>
+                    </div>
+                    <a href="projects.html" class="btn hero-project-link">View Projects <span aria-hidden="true">→</span></a>
+                </div>
                 <div class="hero-contact-actions">
-                    <a href="assets/documents/Felix_Daka_CV.pdf" class="btn btn-secondary" download="Felix_Daka_CV.pdf">Download CV</a>
-                    <a href="contact.html" class="btn btn-outline">Contact Me</a>
+                    <a href="assets/documents/Felix_Daka_CV.pdf" class="btn btn-secondary" download="Felix_Daka_CV.pdf"><i class="fa-solid fa-download" aria-hidden="true"></i> Download CV</a>
+                    <a href="contact.html" class="btn btn-outline"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Contact Me</a>
                 </div>
             </div>
             <div class="hero-image">
