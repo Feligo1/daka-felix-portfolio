@@ -549,7 +549,9 @@
     <script>
         document.addEventListener('error', (event) => {
             const image = event.target;
-            if (image.id === 'profileImage' && !image.src.endsWith('/felix.jpg')) image.src = 'felix.jpg';
+            if (image.id === 'profileImage' && !image.src.endsWith('/felix-hero-cutout.webp')) {
+                image.src = 'assets/felix-hero-cutout.webp';
+            }
         }, true);
     </script>
     <script src="site-navigation.js?v=solid-charcoal-2" defer></script>
@@ -808,6 +810,19 @@ html body #home.hero {
     #home.hero .hero-image #profileImage { animation:portrait-enter .55s ease-out both; }
     @keyframes portrait-enter { from { opacity:.35; } to { opacity:1; } }
 }
+#home.hero .hero-image #profileImage[src$="/felix-hero-cutout.webp"] {
+    object-fit:contain!important;
+    object-position:center bottom;
+    mask-image:none;
+    background:transparent!important;
+}
+#home.hero .hero-image {
+    background:transparent!important;
+    box-shadow:none!important;
+}
+@media (min-width:901px) {
+    #home.hero .hero-image { inset:clamp(78px,10vh,112px) auto 0 42%; }
+}
 </style>
 </head>
 <body>
@@ -858,7 +873,7 @@ html body #home.hero {
                 </div>
             </div>
             <div class="hero-image">
-                <img src="felix.jpg" alt="Felix Daka" class="profile-img" id="profileImage" fetchpriority="high" decoding="async">
+                <img src="assets/felix-hero-cutout.webp" alt="Felix Daka holding his graduation cap" class="profile-img" id="profileImage" fetchpriority="high" decoding="async">
             </div>
         </div>
 
@@ -996,10 +1011,13 @@ html body #home.hero {
         async function loadProfileImage() {
             try {
                 const settings = await getSiteSettings()
-                const defaultProfile = 'felix.jpg'
-                document.getElementById('profileImage').src = settings.profile_image_url || defaultProfile
+                const defaultProfile = 'assets/felix-hero-cutout.webp'
+                const originalPortrait = 'https://pthcviwhcsluovdekjub.supabase.co/storage/v1/object/public/portfolio-images/profile_image_url/1794735080386_7mvk2.webp'
+                const selectedPortrait = settings.profile_image_url
+                document.getElementById('profileImage').src =
+                    selectedPortrait && selectedPortrait !== originalPortrait ? selectedPortrait : defaultProfile
             } catch (error) {
-                document.getElementById('profileImage').src = 'felix.jpg'
+                document.getElementById('profileImage').src = 'assets/felix-hero-cutout.webp'
             }
         }
         
