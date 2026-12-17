@@ -716,6 +716,49 @@ html body #home.hero {
     }
     #home.hero .hero-image #profileImage { object-position:50% 24% }
 }
+@media (min-width:901px) {
+    #home.hero .hero-content { position:relative!important; min-height:inherit; }
+    #home.hero .hero-text { padding-top:clamp(115px,16vh,165px)!important; }
+    #home.hero .hero-image {
+        position:absolute!important;
+        z-index:0;
+        inset:clamp(95px,14vh,150px) 10% 0 39%;
+        width:auto!important;
+        min-height:0;
+    }
+    #home.hero .hero-image #profileImage {
+        object-position:center 26%;
+        mask-image:linear-gradient(to right,transparent,#000 20%,#000 80%,transparent),
+                   linear-gradient(to bottom,transparent,#000 11%);
+    }
+    #home.hero .hero-buttons {
+        position:absolute;
+        inset:auto clamp(28px,6vw,92px) 38px;
+        z-index:2;
+        display:flex!important;
+        justify-content:space-between!important;
+        align-items:flex-end;
+        pointer-events:none;
+    }
+}
+#home.hero .hero-buttons a { pointer-events:auto; }
+#home.hero .hero-contact-actions {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:flex-start;
+    gap:8px;
+    padding:8px;
+    border-radius:22px;
+    background:#2c2c2c;
+}
+@media (max-width:900px) {
+    #home.hero .hero-buttons {
+        grid-area:3 / 1;
+        align-items:center;
+        margin:0!important;
+        padding:12px clamp(22px,6vw,56px) 28px;
+    }
+}
 </style>
 </head>
 <body>
@@ -757,8 +800,10 @@ html body #home.hero {
                 
                 <p id="heroDescription">I support people, solve technology problems and build practical software solutions. Experienced in ICT support and networking through placements in Zambia.</p>
                 <div class="specialties" id="specialtiesContainer" hidden></div>
-                <div class="hero-buttons">
+            </div>
+            <div class="hero-buttons">
                     <a href="projects.html" class="btn">View Projects</a>
+                <div class="hero-contact-actions">
                     <a href="assets/documents/Felix_Daka_CV.pdf" class="btn btn-secondary" download="Felix_Daka_CV.pdf">Download CV</a>
                     <a href="contact.html" class="btn btn-outline">Contact Me</a>
                 </div>
@@ -767,7 +812,7 @@ html body #home.hero {
                 <img src="https://pthcviwhcsluovdekjub.supabase.co/storage/v1/object/public/portfolio-images/profile_image_url/1794735080386_7mvk2.webp" alt="Felix Daka" class="profile-img" id="profileImage" fetchpriority="high" decoding="async">
             </div>
         </div>
-    <a class="hero-scroll" href="#project">Featured work ↓</a>
+
 </section>
 
     <div class="career-credentials" aria-label="Professional credentials"><div class="container"><p><strong>BSc Computer Science (Credit)</strong><span class="credential-separator" aria-hidden="true">·</span> Mulungushi University <span class="credential-separator" aria-hidden="true">·</span> <strong>2 ICT placements</strong> <span class="credential-separator" aria-hidden="true">·</span> <strong>7 completed courses</strong></p></div></div>
