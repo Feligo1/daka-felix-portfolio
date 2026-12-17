@@ -953,8 +953,8 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
         font-size:clamp(.88rem,1.2vw,1.06rem)!important;
         font-weight:500!important;
     }
-    body #mainHeader.site-header .primary-nav a[aria-current="page"] { color:#9be1bd!important; }
-    body #mainHeader.site-header .primary-nav a[aria-current="page"]::after {
+    body #mainHeader.site-header .primary-nav a.home-nav-current { color:#9be1bd!important; }
+    body #mainHeader.site-header .primary-nav a.home-nav-current::after {
         content:"";
         position:absolute;
         inset:auto 0 -8px;
@@ -964,7 +964,7 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
     }
     body #mainHeader.site-header .menu-container { display:none!important; }
     html body #home.hero { min-height:max(810px,106svh)!important; }
-    #home.hero .hero-image { top:clamp(125px,16vh,180px); }
+    #home.hero .hero-image { top:clamp(125px,16vh,180px); left:42%; }
     #home.hero .hero-buttons { bottom:26px; }
 }
 @media (max-width:900px) {
@@ -987,7 +987,7 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
     <div class="container header-container">
       <a class="home-wordmark" href="index.html" aria-label="Felix Daka — Home">Felix <span>Daka</span></a>
       <nav class="primary-nav" aria-label="Main navigation">
-                <a href="index.html" class="active" aria-current="page">Home</a>
+                <a href="index.html" class="active home-nav-current" aria-current="page">Home</a>
                 <a href="about.html">About</a>
                 <a href="projects.html">Projects</a>
                 <a href="expertise.html">Skills</a>
