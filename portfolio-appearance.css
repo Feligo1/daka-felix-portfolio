@@ -268,3 +268,80 @@ html body #home.hero .hero-project-icon {
     border-radius:0!important;
     width:auto;
 }
+
+/* Shared public navigation */
+#mainHeader.site-header .home-wordmark {
+    color:#fff!important;
+    font-size:clamp(1.25rem,2vw,1.85rem);
+    font-weight:750;
+    letter-spacing:-.04em;
+    white-space:nowrap;
+    text-decoration:none;
+    justify-self:start;
+}
+#mainHeader.site-header .home-wordmark span { color:#9be1bd; }
+#mainHeader.site-header .home-header-contact {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    justify-self:end;
+    min-height:42px;
+    padding:0 19px;
+    border-radius:999px;
+    background:#9be1bd;
+    color:#17291f!important;
+    font-size:.92rem;
+    font-weight:700;
+    text-decoration:none;
+    white-space:nowrap;
+}
+#mainHeader.site-header .header-container {
+    max-width:none!important;
+    min-height:72px!important;
+    padding-inline:clamp(20px,3.65vw,62px)!important;
+}
+@media (min-width:901px) {
+    body #mainHeader.site-header .header-container {
+        display:grid!important;
+        grid-template-columns:1fr auto 1fr;
+        align-items:center;
+        gap:24px;
+    }
+    body #mainHeader.site-header .primary-nav {
+        display:flex!important;
+        align-items:center;
+        gap:clamp(22px,3.5vw,58px);
+        margin:0!important;
+        padding:0!important;
+    }
+    body #mainHeader.site-header .primary-nav a {
+        position:relative;
+        padding:7px 0!important;
+        border:0!important;
+        background:none!important;
+        font-size:clamp(.88rem,1.2vw,1.06rem)!important;
+        font-weight:500!important;
+    }
+    body #mainHeader.site-header .primary-nav a.portfolio-nav-current { color:#9be1bd!important; }
+    body #mainHeader.site-header .primary-nav a.portfolio-nav-current::after {
+        content:"";
+        position:absolute;
+        inset:auto 0 -8px;
+        height:2px;
+        border-radius:3px;
+        background:#9be1bd;
+    }
+    body #mainHeader.site-header .menu-container { display:none!important; }
+}
+@media (max-width:900px) {
+    body #mainHeader.site-header .header-container {
+        display:flex!important;
+        align-items:center;
+        justify-content:space-between!important;
+        gap:12px;
+    }
+    body #mainHeader.site-header .primary-nav { display:none!important; }
+    body #mainHeader.site-header .menu-container { display:block!important; }
+    #mainHeader.site-header .home-header-contact { margin-left:auto; min-height:38px; padding-inline:12px; }
+}

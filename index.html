@@ -564,7 +564,7 @@
     <link rel="stylesheet" href="home-profile-circle-v9.css?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="design-system-v12.css?v=solid-charcoal-2">
     <link rel="stylesheet" href="public-finish-v15.css?v=1">
-<link rel="stylesheet" href="portfolio-appearance.css?v=solid-charcoal-2"><link rel="icon" href="feligo-brand/favicon.ico">
+<link rel="stylesheet" href="portfolio-appearance.css?v=shared-header-1"><link rel="icon" href="feligo-brand/favicon.ico">
 
 <style id="portrait-home-hero">
 body:has(#home.hero) main#main-content { padding-top:0!important; margin-top:0!important }
@@ -900,83 +900,11 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
     #home.hero .hero-contact-actions { padding:7px; }
     #home.hero .hero-contact-actions .btn { padding-inline:9px!important; white-space:nowrap; }
 }
-#mainHeader.site-header .home-wordmark {
-    color:#fff!important;
-    font-size:clamp(1.25rem,2vw,1.85rem);
-    font-weight:750;
-    letter-spacing:-.04em;
-    white-space:nowrap;
-    text-decoration:none;
-    justify-self:start;
-}
-#mainHeader.site-header .home-wordmark span { color:#9be1bd; }
-#mainHeader.site-header .home-header-contact {
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:9px;
-    justify-self:end;
-    min-height:42px;
-    padding:0 19px;
-    border-radius:999px;
-    background:#9be1bd;
-    color:#17291f!important;
-    font-size:.92rem;
-    font-weight:700;
-    text-decoration:none;
-    white-space:nowrap;
-}
-#mainHeader.site-header .header-container {
-    max-width:none!important;
-    min-height:72px!important;
-    padding-inline:clamp(20px,3.65vw,62px)!important;
-}
 @media (min-width:901px) {
-    body #mainHeader.site-header .header-container {
-        display:grid!important;
-        grid-template-columns:1fr auto 1fr;
-        align-items:center;
-        gap:24px;
-    }
-    body #mainHeader.site-header .primary-nav {
-        display:flex!important;
-        align-items:center;
-        gap:clamp(22px,3.5vw,58px);
-        margin:0!important;
-        padding:0!important;
-    }
-    body #mainHeader.site-header .primary-nav a {
-        position:relative;
-        padding:7px 0!important;
-        border:0!important;
-        background:none!important;
-        font-size:clamp(.88rem,1.2vw,1.06rem)!important;
-        font-weight:500!important;
-    }
-    body #mainHeader.site-header .primary-nav a.home-nav-current { color:#9be1bd!important; }
-    body #mainHeader.site-header .primary-nav a.home-nav-current::after {
-        content:"";
-        position:absolute;
-        inset:auto 0 -8px;
-        height:2px;
-        border-radius:3px;
-        background:#9be1bd;
-    }
-    body #mainHeader.site-header .menu-container { display:none!important; }
     html body #home.hero { min-height:max(810px,106svh)!important; }
-    #home.hero .hero-image { top:clamp(125px,16vh,180px); left:42%; }
     #home.hero .hero-buttons { bottom:26px; }
 }
 @media (max-width:900px) {
-    body #mainHeader.site-header .header-container {
-        display:flex!important;
-        align-items:center;
-        justify-content:space-between!important;
-        gap:12px;
-    }
-    body #mainHeader.site-header .primary-nav { display:none!important; }
-    body #mainHeader.site-header .menu-container { display:block!important; }
-    #mainHeader.site-header .home-header-contact { margin-left:auto; min-height:38px; padding-inline:12px; }
     #home.hero .hero-buttons { padding-top:25px; padding-bottom:36px; }
 }
 @media (min-width:901px) {
@@ -1018,7 +946,7 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
     <div class="container header-container">
       <a class="home-wordmark" href="index.html" aria-label="Felix Daka — Home">Felix <span>Daka</span></a>
       <nav class="primary-nav" aria-label="Main navigation">
-                <a href="index.html" class="active home-nav-current" aria-current="page">Home</a>
+                <a href="index.html" class="active portfolio-nav-current" aria-current="page">Home</a>
                 <a href="about.html">About</a>
                 <a href="projects.html">Projects</a>
                 <a href="expertise.html">Skills</a>
@@ -1028,13 +956,12 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
       <div class="menu-container">
         <button class="menu-btn" id="menuBtn" type="button" aria-controls="menuContent" aria-expanded="false" aria-label="Open navigation menu"><span class="menu-label">Menu</span><span class="menu-glyph" aria-hidden="true"></span></button>
         <div class="menu-content" id="menuContent" aria-label="Mobile navigation">
-                <a href="index.html" class="active" aria-current="page">Home</a>
+                <a href="index.html" class="active portfolio-nav-current" aria-current="page">Home</a>
                 <a href="about.html">About</a>
                 <a href="projects.html">Projects</a>
                 <a href="expertise.html">Skills</a>
                 <a href="certificates.html">Certificates</a>
                 <a href="journal.html">Journal</a>
-                <a href="contact.html">Contact</a>
         </div>
       </div>
     </div>
