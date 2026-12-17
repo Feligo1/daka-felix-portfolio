@@ -769,7 +769,12 @@ html body #home.hero {
 #home.hero .hero-image { visibility:visible!important; opacity:1!important; }
 #home.hero .hero-image #profileImage { opacity:1!important; visibility:visible!important; }
 @media (min-width:901px) {
-    #home.hero .hero-image { grid-area:auto!important; }
+    #home.hero .hero-image {
+        grid-area:auto!important;
+        width:51%!important;
+        right:auto!important;
+        transform:none!important;
+    }
 }
 .home-expertise {
     padding:clamp(58px,9vw,120px) 0;
