@@ -222,3 +222,102 @@ html body.portfolio-home #home.hero .hero-image #profileImage {
     html body.portfolio-home #home.hero h1 { font-size: clamp(2.7rem, 11vw, 4.5rem) !important; }
     html body.portfolio-home #home.hero .hero-image { min-height: clamp(245px, 82vw, 460px) !important; }
 }
+
+/* Interaction feedback is shared by the desktop and mobile controls. */
+html body.portfolio-home #mainHeader #menuBtn {
+    color: #f5f5f1 !important;
+}
+
+html body.portfolio-home #mainHeader #menuBtn:is([aria-expanded="true"], :focus-visible) {
+    background: #ffffff14 !important;
+}
+
+html body.portfolio-home #mainHeader :is(.primary-nav a, .home-header-contact, #menuBtn, .menu-content a):focus-visible,
+html body.portfolio-home main :is(.feature-view-all, .feature-link, .home-cta-actions a):focus-visible {
+    outline: 2px solid var(--landing-accent) !important;
+    outline-offset: 3px;
+}
+
+html body.portfolio-home #mainHeader :is(.home-nav-contact, .home-header-contact):active {
+    background: #7bcba3 !important;
+}
+
+html body.portfolio-home #mainHeader #menuBtn:active {
+    background: #ffffff24 !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html body.portfolio-home #mainHeader :is(.home-nav-contact, .home-header-contact):hover:not(:active) {
+        background: #b9edcf !important;
+        color: #17291f !important;
+    }
+
+    html body.portfolio-home #mainHeader #menuBtn:hover:not(:active) {
+        background: #ffffff14 !important;
+    }
+
+    .portfolio-home main :is(.feature-view-all, .feature-link, .home-cta-actions a):hover {
+        text-decoration: underline;
+        text-underline-offset: .2em;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .portfolio-home {
+        --landing-ease: cubic-bezier(.2, .7, .25, 1);
+    }
+
+    html body.portfolio-home #mainHeader .header-container {
+        animation: landing-nav-in 360ms var(--landing-ease) backwards;
+    }
+
+    html body.portfolio-home #home.hero .hero-text {
+        animation: landing-hero-in 520ms var(--landing-ease) 60ms backwards;
+    }
+
+    html body.portfolio-home #home.hero .hero-image {
+        animation: landing-hero-in 620ms var(--landing-ease) 120ms backwards !important;
+    }
+
+    html body.portfolio-home #mainHeader .menu-content.show {
+        animation: landing-nav-in 200ms var(--landing-ease) backwards;
+    }
+
+    html body.portfolio-home #mainHeader :is(.primary-nav a, .home-header-contact, #menuBtn, .menu-content a),
+    .portfolio-home main :is(.feature-view-all, .feature-link, .home-cta-actions a) {
+        transition: background-color 160ms ease, color 160ms ease, translate 180ms var(--landing-ease);
+    }
+
+    html body.portfolio-home #mainHeader :is(.home-nav-contact, .home-header-contact, #menuBtn):active {
+        translate: 0 1px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        html body.portfolio-home #mainHeader :is(.home-nav-contact, .home-header-contact):hover:not(:active) {
+            translate: 0 -2px;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body.portfolio-home #mainHeader *,
+    html body.portfolio-home main * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html body.portfolio-home main a:hover {
+        transform: none !important;
+    }
+}
+
+/* Use individual translation so entrance motion composes with existing styles. */
+@keyframes landing-nav-in {
+    from { opacity: .75; translate: 0 -6px; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes landing-hero-in {
+    from { opacity: .55; translate: 0 12px; }
+    to { opacity: 1; translate: 0 0; }
+}
