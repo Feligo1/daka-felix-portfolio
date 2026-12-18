@@ -114,7 +114,7 @@
 /* Keep navigation available to keyboard users and while a menu is open. */
 (() => {
   const header = document.querySelector('#mainHeader');
-  if (!header) return;
+  if (!header || header.hasAttribute('data-sticky-navigation')) return;
 
   const style = document.createElement('style');
   style.textContent = `

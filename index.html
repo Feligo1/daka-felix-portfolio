@@ -554,7 +554,7 @@
             }
         }, true);
     </script>
-    <script src="site-navigation.js?v=solid-charcoal-2" defer></script>
+    <script src="site-navigation.js?v=sticky-home-1" defer></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="brand-unified.css?v=solid-charcoal-2">
     <link rel="stylesheet" href="site-polish-v4.css?v=1">
@@ -566,393 +566,24 @@
     <link rel="stylesheet" href="public-finish-v15.css?v=1">
 <link rel="stylesheet" href="portfolio-appearance.css?v=shared-header-1"><link rel="icon" href="feligo-brand/favicon.ico">
 
-<style id="portrait-home-hero">
-body:has(#home.hero) main#main-content { padding-top:0!important; margin-top:0!important }
-html body:has(#home.hero) #mainHeader.site-header:not(.scrolled) {
-    background:rgba(36,36,36,.82)!important;
-    backdrop-filter:blur(16px);
-    -webkit-backdrop-filter:blur(16px);
-}
-html body #home.hero {
-    display:grid!important;
-    align-items:end!important;
-    min-height:clamp(640px,88svh,900px)!important;
-    height:auto!important;
-    padding:0!important;
-    margin:0!important;
-    overflow:hidden!important;
-    isolation:isolate;
-    background:#242424!important;
-    border:0!important;
-    border-radius:0!important;
-}
-#home.hero::before, #home.hero::after { content:none!important }
-#home.hero .hero-content {
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
-    align-items:start!important;
-    gap:0!important;
-    width:100%!important;
-    max-width:1440px!important;
-    padding:0!important;
-}
-#home.hero .hero-text {
-    grid-area:1 / 1;
-    position:relative;
-    z-index:1;
-    width:100%!important;
-    max-width:none!important;
-    margin:0!important;
-    padding:clamp(122px,17vh,190px) 0 clamp(56px,10vh,108px) clamp(28px,6vw,92px)!important;
-    text-align:left!important;
-    background:none!important;
-}
-#home.hero .nickname {
-    display:block!important;
-    padding:0!important;
-    margin:0 0 18px!important;
-    background:none!important;
-    border:0!important;
-    color:#9be1bd!important;
-    font-size:.86rem!important;
-    letter-spacing:.04em;
-    text-transform:none;
-}
-#home.hero h1 {
-    color:#fff!important;
-    font-size:clamp(4rem,8vw,8rem)!important;
-    font-weight:600!important;
-    line-height:.98!important;
-    letter-spacing:-.065em!important;
-    margin:0 0 22px!important;
-}
-#home.hero .career-headline {
-    color:#f0f0f0!important;
-    font-size:clamp(1rem,1.55vw,1.35rem)!important;
-    margin:0 0 14px!important;
-}
-#home.hero #heroDescription {
-    max-width:42ch!important;
-    color:#d1d1d1!important;
-    line-height:1.65!important;
-}
-#home.hero .hero-buttons {
-    justify-content:flex-start!important;
-    gap:10px!important;
-    margin-top:25px!important;
-}
-#home.hero .hero-buttons .btn {
-    flex:0 0 auto;
-    min-width:0!important;
-    border-radius:30px!important;
-    padding:11px 17px!important;
-}
-#home.hero .hero-buttons .btn:first-child {
-    background:#9be1bd!important;
-    border-color:#9be1bd!important;
-    color:#17291f!important;
-}
-#home.hero .hero-buttons :is(.btn-secondary,.btn-outline) {
-    background:transparent!important;
-    border:1px solid #858585!important;
-    color:#fff!important;
-}
-#home.hero .hero-buttons .btn:hover { text-decoration:underline }
-#home.hero .hero-image {
-    grid-area:1 / 2;
-    position:relative!important;
-    align-self:stretch!important;
-    display:block!important;
-    width:100%!important;
-    max-width:none!important;
-    min-height:clamp(540px,79svh,840px);
-    margin:0!important;
-    padding:0!important;
-    background:transparent!important;
-    border:0!important;
-    border-radius:0!important;
-    animation:none!important;
-}
-#home.hero .hero-image::before, #home.hero .hero-image::after { content:none!important }
-#home.hero .hero-image #profileImage {
-    position:absolute;
-    inset:0;
-    display:block;
-    width:100%!important;
-    height:100%!important;
-    max-width:none!important;
-    max-height:none!important;
-    aspect-ratio:auto!important;
-    object-fit:cover!important;
-    object-position:50% 26%;
-    border:0!important;
-    border-radius:0!important;
-    outline:0!important;
-    box-shadow:none!important;
-    transform:none!important;
-    filter:none!important;
-    mask-image:linear-gradient(to right,transparent,#000 21%,#000 90%,transparent),
-               linear-gradient(to bottom,transparent,#000 16%,#000 87%,transparent);
-    mask-composite:intersect;
-}
-#home.hero .hero-scroll {
-    position:absolute;
-    z-index:2;
-    right:clamp(24px,5vw,76px);
-    bottom:clamp(24px,6vh,62px);
-    padding:10px 16px;
-    border:1px solid #777;
-    border-radius:24px;
-    background:rgba(36,36,36,.9);
-    color:#fff;
-    font-size:.85rem;
-    text-decoration:none;
-}
-#home.hero .hero-scroll:hover { text-decoration:underline }
-@media (max-width:900px) {
-    html body #home.hero { min-height:0!important }
-    #home.hero .hero-content { grid-template-columns:minmax(0,1fr)!important }
-    #home.hero .hero-text {
-        grid-area:1 / 1;
-        padding:100px clamp(22px,6vw,56px) 0!important;
-    }
-    #home.hero h1 { font-size:clamp(3rem,11vw,6rem)!important }
-    #home.hero .hero-buttons .btn { padding:10px 13px!important; font-size:.85rem!important }
-    #home.hero .hero-image {
-        grid-area:2 / 1;
-        min-height:clamp(300px,85vw,530px);
-    }
-    #home.hero .hero-image #profileImage { object-position:50% 24% }
-}
-@media (min-width:901px) {
-    #home.hero .hero-content { position:relative!important; min-height:inherit; }
-    #home.hero .hero-text { padding-top:clamp(115px,16vh,165px)!important; }
-    #home.hero .hero-image {
-        position:absolute!important;
-        z-index:0;
-        inset:clamp(95px,14vh,150px) 10% 0 39%;
-        width:auto!important;
-        min-height:0;
-    }
-    #home.hero .hero-image #profileImage {
-        object-position:center 26%;
-        mask-image:linear-gradient(to right,transparent,#000 20%,#000 80%,transparent),
-                   linear-gradient(to bottom,transparent,#000 11%);
-    }
-    #home.hero .hero-buttons {
-        position:absolute;
-        inset:auto clamp(28px,6vw,92px) 38px;
-        z-index:2;
-        display:flex!important;
-        justify-content:space-between!important;
-        align-items:flex-end;
-        pointer-events:none;
-    }
-}
-#home.hero .hero-buttons a { pointer-events:auto; }
-#home.hero .hero-contact-actions {
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:flex-start;
-    gap:8px;
-    padding:8px;
-    border-radius:22px;
-    background:#2c2c2c;
-}
-@media (max-width:900px) {
-    #home.hero .hero-buttons {
-        grid-area:3 / 1;
-        align-items:center;
-        margin:0!important;
-        padding:12px clamp(22px,6vw,56px) 28px;
-    }
-}
+<link rel="stylesheet" href="home-landing.css">
 
-#home.hero .hero-image { visibility:visible!important; opacity:1!important; }
-#home.hero .hero-image #profileImage { opacity:1!important; visibility:visible!important; }
-@media (min-width:901px) {
-    #home.hero .hero-image {
-        grid-area:auto!important;
-        width:51%!important;
-        right:auto!important;
-        transform:none!important;
-    }
-}
-.home-expertise {
-    padding:clamp(58px,9vw,120px) 0;
-}
-.home-expertise h2 { text-align:left; margin:0 0 24px; }
-.home-expertise h2::after { content:none; }
-.home-expertise-layout {
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    align-items:center;
-    gap:clamp(24px,6vw,80px);
-}
-.home-expertise img {
-    display:block;
-    width:100%;
-    height:clamp(240px,34vw,480px);
-    object-fit:cover;
-    object-position:center 38%;
-    border-radius:16px;
-}
-.home-expertise details { border-bottom:1px solid #7776; padding:14px 0; }
-.home-expertise summary { cursor:pointer; font-weight:600; min-height:34px; }
-.home-expertise details p { max-width:44ch; margin:4px 0 12px; }
-.home-expertise a { display:inline-block; margin-top:20px; }
-@media (max-width:700px) {
-    .home-expertise-layout { grid-template-columns:1fr; }
-    #home.hero .hero-text { padding-top:88px!important; }
-    #home.hero .hero-image { min-height:clamp(230px,68vw,420px); }
-}
-@media (prefers-reduced-motion:no-preference) {
-    #home.hero .hero-image #profileImage { animation:portrait-enter .55s ease-out both; }
-    @keyframes portrait-enter { from { opacity:.35; } to { opacity:1; } }
-}
-#home.hero .hero-image #profileImage[src$="/felix-hero-cutout.webp"] {
-    object-fit:contain!important;
-    object-position:center bottom;
-    mask-image:none;
-    background:transparent!important;
-}
-#home.hero .hero-image {
-    background:transparent!important;
-    box-shadow:none!important;
-}
-@media (min-width:901px) {
-    #home.hero .hero-image { inset:clamp(78px,10vh,112px) auto 0 42%; }
-}
-html body #home.hero { border-radius:0 0 22px 22px!important; }
-#home.hero .hero-project-actions {
-    display:flex;
-    align-items:center;
-    gap:12px;
-}
-#home.hero .hero-project-card {
-    display:grid;
-    grid-template-columns:auto 1fr;
-    align-items:center;
-    gap:10px;
-    max-width:205px;
-    padding:12px;
-    border:1px solid #ffffff14;
-    border-radius:14px;
-    background:#2a302e;
-    color:#fff;
-}
-#home.hero .hero-project-card p {
-    margin:2px 0 0!important;
-    font-size:.75rem;
-    line-height:1.4;
-    color:#ddd;
-}
-#home.hero .hero-project-icon {
-    display:grid;
-    place-items:center;
-    width:38px;
-    height:38px;
-    border-radius:8px;
-    background:#384940;
-    color:#9be1bd;
-}
-#home.hero .hero-contact-actions {
-    display:grid;
-    grid-template-columns:1fr;
-    gap:6px;
-    padding:10px;
-    border:1px solid #ffffff14;
-    border-radius:15px;
-    background:#2a302e;
-}
-#home.hero .hero-buttons .btn {
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-}
-#home.hero .hero-buttons .btn.hero-project-link {
-    white-space:nowrap;
-    background:#9be1bd!important;
-    color:#17291f!important;
-    border-color:#9be1bd!important;
-}
-#home.hero .hero-contact-actions .btn {
-    padding:8px 15px!important;
-    min-height:38px!important;
-    border:0!important;
-}
-#home.hero .hero-contact-actions .btn-outline {
-    background:#343b38!important;
-}
-@media (min-width:901px) {
-    #home.hero .hero-buttons { inset:auto clamp(20px,4vw,64px) 30px; align-items:center; }
-    #home.hero .hero-image { left:38%; width:54%!important; }
-}
-@media (max-width:900px) {
-    #home.hero .hero-buttons { justify-content:space-between!important; }
-}
-@media (max-width:550px) {
-    #home.hero .hero-buttons { display:grid!important; grid-template-columns:minmax(0,1fr) auto; }
-    #home.hero .hero-project-actions { align-items:flex-start; flex-direction:column; gap:7px; }
-    #home.hero .hero-project-card { padding:8px; }
-    #home.hero .hero-project-icon { width:30px; height:30px; }
-    #home.hero .hero-contact-actions { padding:7px; }
-    #home.hero .hero-contact-actions .btn { padding-inline:9px!important; white-space:nowrap; }
-}
-@media (min-width:901px) {
-    html body #home.hero { min-height:max(810px,106svh)!important; }
-    #home.hero .hero-buttons { bottom:26px; }
-}
-@media (max-width:900px) {
-    #home.hero .hero-buttons { padding-top:25px; padding-bottom:36px; }
-}
-@media (min-width:901px) {
-    #home.hero .hero-text {
-        padding-top:clamp(116px,14svh,154px)!important;
-        padding-inline-start:clamp(26px,4vw,64px)!important;
-        padding-inline-end:20px!important;
-    }
-    #home.hero h1 {
-        font-size:clamp(3.55rem,6.1vw,6.8rem)!important;
-        margin-bottom:14px!important;
-    }
-    #home.hero .nickname { margin-bottom:12px!important; }
-    #home.hero .career-headline { margin-bottom:10px!important; }
-    #home.hero #heroDescription { max-width:38ch!important; }
-    #home.hero .hero-image {
-        top:auto;
-        bottom:0;
-        left:43%;
-        width:55%!important;
-        height:clamp(660px,99svh,960px)!important;
-        max-height:calc(100% - 76px);
-    }
-    #home.hero .hero-buttons {
-        align-items:flex-end;
-        bottom:clamp(26px,4.5svh,48px);
-    }
-}
-@media (max-width:900px) {
-    #home.hero .hero-image #profileImage[src$="/felix-hero-cutout.webp"] {
-        object-position:58% bottom;
-    }
-}
-</style>
 </head>
-<body>
+<body class="portfolio-home">
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header id="mainHeader" class="site-header">
+    <header id="mainHeader" class="site-header" data-sticky-navigation>
     <div class="container header-container">
       <a class="home-wordmark" href="index.html" aria-label="Felix Daka — Home">Felix <span>Daka</span></a>
       <nav class="primary-nav" aria-label="Main navigation">
-                <a href="index.html" class="active portfolio-nav-current" aria-current="page">Home</a>
+                <a href="index.html" class="active" aria-current="page">Home</a>
                 <a href="about.html">About</a>
                 <a href="projects.html">Projects</a>
                 <a href="expertise.html">Skills</a>
+                <a href="certificates.html">Certificates</a>
                 <a href="journal.html">Journal</a>
+                <a href="contact.html" class="home-nav-contact">Contact</a>
       </nav>
-      <a class="home-header-contact" href="contact.html"><span aria-hidden="true">✉</span> Contact</a>
+      <a class="home-header-contact" href="contact.html">Contact</a>
       <div class="menu-container">
         <button class="menu-btn" id="menuBtn" type="button" aria-controls="menuContent" aria-expanded="false" aria-label="Open navigation menu"><span class="menu-label">Menu</span><span class="menu-glyph" aria-hidden="true"></span></button>
         <div class="menu-content" id="menuContent" aria-label="Mobile navigation">
@@ -977,14 +608,6 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
                 
                 <p id="heroDescription">I support people, solve technology problems and build practical software solutions. Experienced in ICT support and networking through placements in Zambia.</p>
                 <div class="specialties" id="specialtiesContainer" hidden></div>
-            </div>
-            <div class="hero-buttons">
-                    <div class="hero-project-actions">
-                    <div class="hero-project-card">
-                        <span class="hero-project-icon" aria-hidden="true">&lt;/&gt;</span>
-                        <div><strong>Ubulimi</strong><p>Market prices and tools for Zambian farmers.</p></div>
-                    </div>
-                </div>
             </div>
             <div class="hero-image">
                 <img src="assets/felix-hero-cutout.webp" alt="Felix Daka holding his graduation cap" class="profile-img" id="profileImage" fetchpriority="high" decoding="async">
@@ -1019,7 +642,7 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
 
     <section class="featured-work" id="project" aria-labelledby="featured-title">
         <div class="container">
-            <div class="feature-heading"><div><span class="feature-kicker">What I build</span><h2 id="featured-title">Featured projects</h2><p>Real technical work, challenges and solutions.</p></div></div>
+            <div class="feature-heading"><div><span class="feature-kicker">What I build</span><h2 id="featured-title">Featured projects</h2><p>My work includes Ubulimi, a platform for Zambian farmers to compare market prices.</p></div></div>
             <div id="homeFeaturedProjects" class="feature-grid" aria-live="polite"><p class="feature-empty">Loading published projects…</p></div>
         </div>
     </section>
