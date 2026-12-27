@@ -12,8 +12,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <title>Felix Daka | Computer Science Graduate & ICT Professional</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    
     <style>
         * {
             margin: 0;
@@ -562,7 +562,7 @@
 <link rel="stylesheet" href="newsroom-theme-v6.css?v=solid-charcoal-2">
     <link rel="stylesheet" href="natural-media-v7.css?v=1">
     <link rel="stylesheet" href="home-profile-circle-v9.css?v=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="design-system-v12.css?v=solid-charcoal-2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="design-system-v12.css?v=solid-charcoal-2">
     <link rel="stylesheet" href="public-finish-v15.css?v=1">
 <link rel="stylesheet" href="portfolio-appearance.css?v=shared-header-1"><link rel="icon" href="feligo-brand/favicon.ico">
 
@@ -939,7 +939,7 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
     }
 }
 </style>
-</head>
+<style>.feature-empty{min-height:100px}.feature-card img{aspect-ratio:16/9;object-fit:cover}</style></head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header id="mainHeader" class="site-header">
@@ -987,7 +987,7 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
                 </div>
             </div>
             <div class="hero-image">
-                <img src="assets/felix-hero-cutout.webp" alt="Felix Daka holding his graduation cap" class="profile-img" id="profileImage" fetchpriority="high" decoding="async">
+                <img width="826" height="1100" src="assets/felix-hero-cutout.webp" alt="Felix Daka holding his graduation cap" class="profile-img" id="profileImage" fetchpriority="high" decoding="async">
             </div>
         </div>
 
@@ -997,7 +997,7 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
 
     <section class="home-expertise" aria-labelledby="home-expertise-title">
         <div class="container home-expertise-layout">
-            <img src="felix.jpg" alt="Felix Daka" loading="lazy" decoding="async">
+            <img id="aboutImage" width="900" height="900" src="assets/felix-about.webp" alt="Felix Daka" loading="lazy" decoding="async">
             <div>
                 <h2 id="home-expertise-title">How I can help</h2>
                 <details name="home-expertise" open>
@@ -1139,10 +1139,10 @@ html body #home.hero { border-radius:0 0 22px 22px!important; }
         async function loadAboutImage() {
             try {
                 const settings = await getSiteSettings()
-                const defaultAbout = 'felix.jpg'
+                const defaultAbout = 'assets/felix-about.webp'
                 document.getElementById('aboutImage').src = settings.about_image_url || defaultAbout
             } catch (error) {
-                document.getElementById('aboutImage').src = 'felix.jpg'
+                document.getElementById('aboutImage').src = 'assets/felix-about.webp'
             }
         }
         
